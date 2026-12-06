@@ -1,9 +1,32 @@
-<html>
+<!DOCTYPE html>
+<html lang="fr">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sanogo Etudiant</title>
+<style>
+body{font-family:Arial;background:#f2f5f9;margin:0}
+header{background:#0b6e4f;color:white;text-align:center;padding:25px 15px}
+.grid{max-width:700px;margin:20px auto;padding:0 15px;display:grid;gap:12px}
+.card{background:white;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h3{margin:0 0 10px;font-size:16px}
+.card a{background:#0b6e4f;color:white;padding:10px 15px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:bold}
+</style>
 </head>
 <body>
-<h1>Bienvenue sur Sanogo Etudiant</h1>
-<p>Corriges de comptabilite publique-Mali</p
+<header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p></header>
+<div class="grid" id="liste"><p style="text-align:center">Chargement...</p></div>
+<script>
+fetch('https://api.github.com/repos/mrs-sanogo/sanogoetudiant/contents/')
+.then(r=>r.json()).then(files=>{
+let html='';
+files.forEach(f=>{
+if(f.name.endsWith('.pdf')||f.name.endsWith('.docx')){
+html+=<div class="card"><h3>📄 ${f.name}</h3><a href="${f.name}">📥 Télécharger</a></div>;
+}
+});
+document.getElementById('liste').innerHTML=html||'Aucun document';
+});
+</script>
 </body>
 </html>
