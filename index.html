@@ -17,16 +17,17 @@ header{background:#0b6e4f;color:white;text-align:center;padding:25px 15px}
 <header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p></header>
 <div class="grid" id="liste"><p style="text-align:center">Chargement...</p></div>
 <script>
-fetch('https://api.github.com/repos/mrs-sanogo/sanogoetudiant/contents/')
+fetch('https://api.github.com/repos/MRS-SANOGO/sanogoetudiant/contents/')
 .then(r=>r.json()).then(files=>{
 let html='';
 files.forEach(f=>{
-if(f.name.endsWith('.pdf')||f.name.endsWith('.docx')){
-html+=<div class="card"><h3>📄 ${f.name}</h3><a href="${f.name}">📥 Télécharger</a></div>;
+let n=f.name.toLowerCase();
+if(n.endsWith('.pdf')||n.endsWith('.docx')){
+html+=`<div class="card"><h3>📄 ${f.name}</h3><a href="${f.name}">📥 Télécharger</a></div>`;
 }
 });
-document.getElementById('liste').innerHTML=html||'Aucun document';
-});
+document.getElementById('liste').innerHTML=html||'Aucun document trouvé. Vérifie que les PDF sont bien dans le dépôt.';
+}).catch(e=>{document.getElementById('liste').innerHTML='Erreur de chargement. Actualise la page.'});
 </script>
 </body>
 </html>
