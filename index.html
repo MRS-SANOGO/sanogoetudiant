@@ -24,7 +24,9 @@ header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:no
 .orange{background:#ff6600;color:white;padding:15px;border-radius:12px;max-width:670px;margin:15px auto;text-align:center}
 .orange button{background:white;color:#ff6600;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin:5px}
 .defbox{max-width:700px;margin:15px auto;padding:0 15px}
-.def{background:white;padding:15px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.def{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.def h3{color:#0b6e4f;margin-top:0}
+.def b{color:#0b6e4f}
 .wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:20}
 .topbtn{position:fixed;bottom:20px;left:20px;background:#0b6e4f;color:white;padding:10px 14px;border-radius:20px;border:none;cursor:pointer}
 .tab{padding:10px 18px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;margin:3px}
@@ -38,7 +40,7 @@ header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:no
 
 <div class="orange">🧡 <b>SOUTENIR MISTER SANOGO</b><br>Tous les documents sont gratuits. Si tu veux soutenir, envoie un cadeau avec Orange Money<br><b style="font-size:22px">82804802</b><br><small>Nom : Aguibou Sanogo</small><br><button onclick="copierNum()">📋 Copier le numéro Orange Money</button><a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20soutenir%20Sanogo%20Etudiant%20avec%20Orange%20Money" style="background:#25D366;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px">🧡 Envoyer la capture sur WhatsApp</a><br><small id="copieMsg"></small><br><small>1. Envoie à 82804802 sur Orange Money<br>2. Envoie la capture sur WhatsApp 89788075</small></div>
 
-<div style="text-align:center;margin-top:15px"><button class="tab active" id="tabDoc" onclick="showTab('doc')">📄 Documents</button><button class="tab" id="tabDef" onclick="showTab('def')">📖 Définitions & Cours</button></div>
+<div style="text-align:center;margin-top:15px"><button class="tab active" id="tabDoc" onclick="showTab('doc')">📄 Documents</button><button class="tab" id="tabDef" onclick="showTab('def')">📖 Définitions Complètes</button></div>
 
 <div id="partieDoc">
 <div class="nouveau">⭐ <b>Nouveautés de la semaine :</b><br>• COMPTABILITE TSECO 2026 VERSION GRATUITE<br>• LES CREANCES BY MA COMPTABILITE 2026<br>• 100 Exercices corrigés sur l'audit</div>
@@ -56,21 +58,156 @@ header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:no
 
 <script>
 const defs=[
-{t:"Comptabilité",d:"Définition : Technique d'enregistrement des opérations d'une entreprise.",c:"Caractéristiques : 1. Elle est obligatoire. 2. Elle est chronologique. 3. Elle utilise le plan comptable SYSCOHADA."},
-{t:"Bilan",d:"Définition : Tableau qui montre ce que l'entreprise possède et ce qu'elle doit à une date donnée.",c:"Caractéristiques : Actif = Passif. Il a 2 parties : Actif à gauche, Passif à droite. Il est établi à la fin de l'exercice."},
-{t:"Actif",d:"Définition : Tout ce que l'entreprise possède : argent, stocks, bâtiments, créances.",c:"Caractéristiques : Il est classé du moins liquide au plus liquide. Exemple : Immobilisations, Stocks, Créances, Banque."},
-{t:"Passif",d:"Définition : Tout ce que l'entreprise doit : dettes, capital, emprunts.",c:"Caractéristiques : Il montre l'origine des fonds. Exemple : Capital, Réserves, Dettes fournisseurs, Emprunts."},
-{t:"Charge",d:"Définition : Dépense qui fait diminuer le résultat de l'entreprise.",c:"Caractéristiques : Exemple : Salaire, Loyer, Achat de marchandises. Elle est enregistrée au Débit."},
-{t:"Produit",d:"Définition : Gain qui fait augmenter le résultat de l'entreprise.",c:"Caractéristiques : Exemple : Vente de marchandises, Prestations. Il est enregistré au Crédit."},
-{t:"Amortissement",d:"Définition : Perte de valeur d'un bien à cause de son utilisation dans le temps.",c:"Caractéristiques : Il est calculé chaque année. Il concerne les immobilisations. Exemple : Voiture, Ordinateur."},
-{t:"OHADA",d:"Définition : Organisation pour l'Harmonisation en Afrique du Droit des Affaires.",c:"Caractéristiques : 17 pays membres. Elle a créé le SYSCOHADA. Elle uniformise les règles comptables."},
-{t:"SYSCOHADA",d:"Définition : Système Comptable OHADA, les règles comptables à suivre au Mali et dans l'espace OHADA.",c:"Caractéristiques : Plan de comptes en 9 classes. Bilan, Compte de résultat, TAFIRE obligatoires."},
-{t:"GRH - Gestion des Ressources Humaines",d:"Définition : Gestion des personnes dans l'entreprise : recrutement, formation, paie.",c:"Caractéristiques : Recrutement, Formation, Évaluation, Rémunération, Gestion de carrière."},
-{t:"Entrepreneuriat",d:"Définition : Créer et gérer sa propre entreprise.",c:"Caractéristiques : Prise de risque, Innovation, Recherche de profit, Création d'emploi."},
-{t:"Compte de Résultat",d:"Définition : Document qui montre si l'entreprise a gagné ou perdu pendant l'année.",c:"Caractéristiques : Produits - Charges = Résultat. Si Résultat > 0 : Bénéfice. Si < 0 : Perte."},
-{t:"TVA",d:"Définition : Taxe sur la Valeur Ajoutée, payée par le consommateur final.",c:"Caractéristiques : Au Mali : 18%. TVA collectée - TVA déductible = TVA à payer."},
-{t:"Stock",d:"Définition : Marchandises ou matières gardées dans l'entreprise pour être vendues ou utilisées.",c:"Caractéristiques : Stock initial + Achats - Ventes = Stock final. Il fait partie de l'Actif."},
-{t:"Créance",d:"Définition : Argent que les clients doivent à l'entreprise.",c:"Caractéristiques : C'est un droit. Elle est dans l'Actif. Exemple : Client qui n'a pas encore payé."}
+{t:"Comptabilité",
+d:"Technique d'enregistrement des opérations d'une entreprise.",
+c:"1. Elle est obligatoire. 2. Elle est chronologique. 3. Elle utilise le SYSCOHADA.",
+o:"Enregistrer, classer et résumer les opérations pour connaître le résultat.",
+r:"Donner une image fidèle de l'entreprise au chef, à l'État et à la banque.",
+i:"Très importante : sans comptabilité, on ne sait pas si on gagne ou si on perd.",
+ty:"Comptabilité générale, Comptabilité analytique, Comptabilité publique, Comptabilité des sociétés.",
+pr:"1. Collecter les pièces (facture, reçu). 2. Enregistrer au journal. 3. Reporter au grand livre. 4. Faire la balance. 5. Faire le bilan.",
+prop:"Elle doit être sincère, régulière, fidèle et claire.",
+desc:"La comptabilité est comme le cahier du boutiquier, mais en version professionnelle. Elle permet de suivre tout l'argent qui entre et qui sort."},
+{t:"Bilan",
+d:"Tableau qui montre ce que l'entreprise possède et ce qu'elle doit à une date donnée.",
+c:"Actif = Passif. 2 parties : Actif à gauche, Passif à droite. Fait à la fin de l'exercice.",
+o:"Connaître la situation de l'entreprise à une date précise.",
+r:"Montrer la richesse de l'entreprise et ses dettes.",
+i:"Il permet à la banque de décider si elle peut prêter de l'argent.",
+ty:"Bilan d'ouverture, Bilan de clôture, Bilan prévisionnel, Bilan fonctionnel.",
+pr:"1. Inventaire des biens. 2. Classer en Actif et Passif. 3. Vérifier Actif = Passif.",
+prop:"Il doit être équilibré et sincère.",
+desc:"Le bilan est comme une photo de l'entreprise le 31 décembre. On voit tout ce qu'elle a et tout ce qu'elle doit."},
+{t:"Actif",
+d:"Tout ce que l'entreprise possède : argent, stocks, bâtiments, créances.",
+c:"Classé du moins liquide au plus liquide. Exemple : Immobilisations, Stocks, Banque.",
+o:"Montrer les biens et droits de l'entreprise.",
+r:"Permettre de produire et de vendre.",
+i:"Sans actif, l'entreprise ne peut pas travailler.",
+ty:"Actif immobilisé (bâtiment, machine) et Actif circulant (stock, banque, créance).",
+pr:"1. Acheter le bien. 2. L'enregistrer. 3. L'utiliser ou le vendre.",
+prop:"Il appartient à l'entreprise et a une valeur.",
+desc:"L'actif, c'est la richesse de l'entreprise. Si tu as une moto pour livrer, ta moto est un actif."},
+{t:"Passif",
+d:"Tout ce que l'entreprise doit : dettes, capital, emprunts.",
+c:"Il montre l'origine des fonds. Exemple : Capital, Réserves, Dettes fournisseurs.",
+o:"Montrer d'où vient l'argent de l'entreprise.",
+r:"Financer l'actif de l'entreprise.",
+i:"Il permet de savoir à qui l'entreprise doit de l'argent.",
+ty:"Capitaux propres (capital, réserves) et Dettes (emprunts, fournisseurs).",
+pr:"1. Apporter du capital. 2. Emprunter. 3. Rembourser à l'échéance.",
+prop:"Il doit toujours être égal à l'Actif.",
+desc:"Le passif, c'est l'autre côté du bilan. C'est comme dire : pour acheter ma moto, j'ai mis mon argent + j'ai emprunté."},
+{t:"Charge",
+d:"Dépense qui fait diminuer le résultat de l'entreprise.",
+c:"Exemple : Salaire, Loyer, Achat. Elle est enregistrée au Débit.",
+o:"Mesurer ce que l'entreprise a dépensé pour produire.",
+r:"Réduire le bénéfice, mais elle est nécessaire pour fonctionner.",
+i:"Trop de charges = perte.",
+ty:"Charges d'exploitation (salaire), Charges financières (intérêts), Charges exceptionnelles.",
+pr:"1. Payer la dépense. 2. Enregistrer la facture. 3. La mettre dans le compte de résultat.",
+prop:"Elle est toujours enregistrée au Débit.",
+desc:"La charge, c'est tout ce que tu paies pour faire marcher ton business : loyer, salaire, essence."},
+{t:"Produit",
+d:"Gain qui fait augmenter le résultat de l'entreprise.",
+c:"Exemple : Vente, Prestations. Il est enregistré au Crédit.",
+o:"Mesurer ce que l'entreprise a gagné.",
+r:"Augmenter le bénéfice.",
+i:"Sans produit, l'entreprise meurt.",
+ty:"Produits d'exploitation (ventes), Produits financiers (intérêts reçus), Produits exceptionnels.",
+pr:"1. Vendre. 2. Faire la facture. 3. Enregistrer au Crédit.",
+prop:"Il est toujours enregistré au Crédit.",
+desc:"Le produit, c'est l'argent qui entre quand tu vends. Tu vends un sac à 5000F, c'est un produit."},
+{t:"Amortissement",
+d:"Perte de valeur d'un bien à cause de son utilisation dans le temps.",
+c:"Calculé chaque année. Concerne les immobilisations. Exemple : Voiture, Ordinateur.",
+o:"Répartir le coût du bien sur sa durée de vie.",
+r:"Ne pas mettre toute la dépense sur une seule année.",
+i:"Il permet de prévoir le remplacement du bien.",
+ty:"Amortissement linéaire (même montant chaque année) et Amortissement dégressif.",
+pr:"1. Prix du bien / Durée de vie = Amortissement annuel. 2. Enregistrer chaque année.",
+prop:"Il ne sort pas d'argent, c'est juste une écriture comptable.",
+desc:"Tu achètes une moto à 500.000F pour 5 ans. Chaque année, elle perd 100.000F de valeur. C'est l'amortissement."},
+{t:"OHADA",
+d:"Organisation pour l'Harmonisation en Afrique du Droit des Affaires.",
+c:"17 pays membres. Elle a créé le SYSCOHADA. Elle uniformise les règles.",
+o:"Harmoniser les lois pour que les affaires soient faciles entre pays africains.",
+r:"Créer les Actes Uniformes que tous les pays doivent suivre.",
+i:"Sans OHADA, chaque pays aurait des règles différentes, ce serait le désordre.",
+ty:"Acte Uniforme sur le droit comptable, sur les sociétés, sur le droit commercial.",
+pr:"1. Les pays se réunissent. 2. Ils votent une loi commune. 3. Chaque pays l'applique.",
+prop:"Ses lois sont supérieures aux lois nationales.",
+desc:"OHADA, c'est comme un grand accord entre 17 pays d'Afrique pour avoir les mêmes règles de business."},
+{t:"SYSCOHADA",
+d:"Système Comptable OHADA, les règles comptables à suivre au Mali et dans l'espace OHADA.",
+c:"Plan de comptes en 9 classes. Bilan, Compte de résultat, TAFIRE obligatoires.",
+o:"Avoir la même façon de faire la comptabilité dans tous les pays OHADA.",
+r:"Guider le comptable dans l'enregistrement.",
+i:"Obligatoire : si tu ne suis pas SYSCOHADA, tes comptes sont faux.",
+ty:"SYSCOHADA Révisé, SYSCOHADA pour les petites entreprises.",
+pr:"1. Utiliser le plan de comptes. 2. Respecter les modèles de bilan. 3. Présenter les états financiers.",
+prop:"Il est obligatoire dans tout l'espace OHADA.",
+desc:"SYSCOHADA, c'est le livre de règles du comptable au Mali. Comme le code de la route pour le chauffeur."},
+{t:"GRH - Gestion des Ressources Humaines",
+d:"Gestion des personnes dans l'entreprise : recrutement, formation, paie.",
+c:"Recrutement, Formation, Évaluation, Rémunération, Gestion de carrière.",
+o:"Avoir les bonnes personnes au bon poste et les garder motivées.",
+r:"S'occuper du recrutement jusqu'à la retraite du salarié.",
+i:"Une entreprise sans bonne GRH perd ses meilleurs travailleurs.",
+ty:"Recrutement, Formation, Gestion de carrière, Gestion de la paie.",
+pr:"1. Définir le besoin. 2. Recruter. 3. Former. 4. Évaluer. 5. Payer et motiver.",
+prop:"Elle concerne l'humain, pas les machines.",
+desc:"GRH, c'est s'occuper des travailleurs : les choisir, les former, les payer, les faire progresser."},
+{t:"Entrepreneuriat",
+d:"Créer et gérer sa propre entreprise.",
+c:"Prise de risque, Innovation, Recherche de profit, Création d'emploi.",
+o:"Créer sa propre activité pour gagner sa vie et aider les autres.",
+r:"Créer de la richesse et des emplois.",
+i:"C'est la solution contre le chômage au Mali.",
+ty:"Entrepreneuriat social, Entrepreneuriat féminin, Entrepreneuriat agricole, E-commerce.",
+pr:"1. Trouver une idée. 2. Faire une étude. 3. Trouver l'argent. 4. Créer. 5. Gérer.",
+prop:"Il demande du courage, de la patience et de la créativité.",
+desc:"L'entrepreneuriat, c'est ne pas attendre l'État. Tu crées ta propre boutique, ta propre école, ton propre business."},
+{t:"Compte de Résultat",
+d:"Document qui montre si l'entreprise a gagné ou perdu pendant l'année.",
+c:"Produits - Charges = Résultat. Si >0 : Bénéfice. Si <0 : Perte.",
+o:"Savoir si l'année a été bonne ou mauvaise.",
+r:"Calculer le bénéfice ou la perte.",
+i:"C'est lui qui dit si tu dois payer des impôts ou non.",
+ty:"Compte de résultat par nature, par fonction.",
+pr:"1. Lister tous les produits. 2. Lister toutes les charges. 3. Faire Produits - Charges.",
+prop:"Il concerne une période (1 an), pas une date.",
+desc:"Le compte de résultat, c'est comme ton bilan de fin d'année : combien tu as gagné, combien tu as dépensé, il te reste combien ?"},
+{t:"TVA",
+d:"Taxe sur la Valeur Ajoutée, payée par le consommateur final.",
+c:"Au Mali : 18%. TVA collectée - TVA déductible = TVA à payer.",
+o:"Faire payer une taxe à chaque vente pour l'État.",
+r:"Rapporter de l'argent à l'État.",
+i:"C'est une des plus grandes recettes de l'État du Mali.",
+ty:"TVA à 18%, TVA à 0% (exonéré), TVA sur importation.",
+pr:"1. Vendre avec TVA. 2. Acheter avec TVA. 3. Calculer la différence. 4. Payer à l'État.",
+prop:"Elle est supportée par le client, pas par l'entreprise.",
+desc:"Quand tu achètes un téléphone à 118.000F, tu paies 100.000F pour le téléphone + 18.000F de TVA pour l'État."},
+{t:"Stock",
+d:"Marchandises ou matières gardées dans l'entreprise pour être vendues ou utilisées.",
+c:"Stock initial + Achats - Ventes = Stock final. Il fait partie de l'Actif.",
+o:"Avoir toujours des marchandises à vendre.",
+r:"Éviter la rupture de stock.",
+i:"Sans stock, tu perds des clients.",
+ty:"Stock de marchandises, Stock de matières premières, Stock de produits finis.",
+pr:"1. Acheter. 2. Ranger. 3. Vendre. 4. Compter à la fin (inventaire).",
+prop:"Il peut se périmer ou se voler, il faut le surveiller.",
+desc:"Le stock, c'est ce que tu as dans ton magasin. Si tu vends du riz, ton stock c'est tous les sacs de riz dans ton magasin."},
+{t:"Créance",
+d:"Argent que les clients doivent à l'entreprise.",
+c:"C'est un droit. Elle est dans l'Actif. Exemple : Client qui n'a pas encore payé.",
+o:"Suivre l'argent que les clients doivent.",
+r:"Rappeler aux clients de payer.",
+i:"Trop de créances non payées = l'entreprise manque d'argent.",
+ty:"Créances clients, Créances sur l'État, Créances sur le personnel.",
+pr:"1. Vendre à crédit. 2. Enregistrer la créance. 3. Relancer. 4. Encaisser.",
+prop:"C'est un droit de recevoir de l'argent.",
+desc:"Tu vends à crédit à ton ami, il te doit 10.000F. Ces 10.000F, c'est ta créance sur lui."}
 ];
 function showTab(t){
 document.getElementById('partieDoc').style.display=t==='doc'?'block':'none';
@@ -87,13 +224,13 @@ let cats=["Tous","Compta","OHADA","GRH","Maths","Examens","Entrepreneuriat"];
 document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tous'?'active':''}">${c}</button>`).join('');
 function setCat(c,btn){catActuelle=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filtrer();}
 function afficher(liste){document.getElementById('count').innerText=liste.length+" documents trouvés";document.getElementById('liste').innerHTML=liste.map(f=>`<div class="card"><h3>📄 ${f}</h3><span style="font-size:12px;color:#888">📂 ${getCat(f)}</span><br><br><a href="${encodeURIComponent(f)}">📥 Télécharger</a></div>`).join('');}
-function afficherDef(liste){document.getElementById('listeDef').innerHTML=liste.map(d=>`<div class="def"><h3>📖 ${d.t}</h3><p>${d.d}</p><p><b>${d.c}</b></p></div>`).join('');}
+function afficherDef(liste){document.getElementById('listeDef').innerHTML=liste.map(d=>`<div class="def"><h3>📖 ${d.t}</h3><p><b>1. Définition :</b> ${d.d}</p><p><b>2. Caractéristiques :</b> ${d.c}</p><p><b>3. Objectifs :</b> ${d.o}</p><p><b>4. Rôle :</b> ${d.r}</p><p><b>5. Importance :</b> ${d.i}</p><p><b>6. Différents Types :</b> ${d.ty}</p><p><b>7. Procédure :</b> ${d.pr}</p><p><b>8. Propriété :</b> ${d.prop}</p><p><b>9. Description :</b> ${d.desc}</p></div>`).join('');}
 function filtrer(){
 let q=document.getElementById('search').value.toLowerCase();
 let l=files.filter(f=>f.toLowerCase().includes(q));
 if(catActuelle!=="Tous")l=l.filter(f=>getCat(f)===catActuelle);
 afficher(l);
-let dl=defs.filter(d=>(d.t+d.d+d.c).toLowerCase().includes(q));
+let dl=defs.filter(d=>(d.t+d.d+d.c+d.o+d.r+d.i+d.ty+d.pr+d.prop+d.desc).toLowerCase().includes(q));
 afficherDef(dl);
 if(q.length>0 && dl.length>0){showTab('def');}
 }
