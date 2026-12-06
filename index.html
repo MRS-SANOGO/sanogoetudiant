@@ -6,19 +6,31 @@
 <title>Sanogo Etudiant</title>
 <style>
 body{font-family:Arial;background:#f2f5f9;margin:0}
-header{background:#0b6e4f;color:white;text-align:center;padding:25px 15px;position:sticky;top:0}
+body.dark{background:#1a1a1a;color:white}
+body.dark .card{background:#2a2a2a;color:white}
+header{background:#0b6e4f;color:white;text-align:center;padding:20px 15px;position:sticky;top:0;z-index:10}
 header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:none;margin-top:10px;font-size:16px}
-.grid{max-width:700px;margin:20px auto;padding:0 15px;display:grid;gap:12px}
+.cats{padding:10px;text-align:center;overflow-x:auto;white-space:nowrap}
+.cats button{padding:8px 14px;border-radius:20px;border:1px solid #0b6e4f;background:white;margin:3px;cursor:pointer;font-weight:bold}
+.cats button.active{background:#0b6e4f;color:white}
+.grid{max-width:700px;margin:15px auto;padding:0 15px;display:grid;gap:12px}
 .card{background:white;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .card h3{margin:0 0 10px;font-size:15px;word-break:break-word}
 .card a{background:#0b6e4f;color:white;padding:10px 15px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:bold}
 .count{text-align:center;color:#555}
+.nouveau{background:#fff3cd;border:1px solid #ffc107;padding:12px;border-radius:12px;max-width:670px;margin:15px auto}
+.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:20}
+.topbtn{position:fixed;bottom:20px;left:20px;background:#0b6e4f;color:white;padding:10px 14px;border-radius:20px;border:none;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p><input id="search" placeholder="🔍 Cherche un document... ex: compta, OHADA, GRH" oninput="filtrer()"></header>
+<header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p><input id="search" placeholder="🔍 Cherche un document..." oninput="filtrer()"><br><br><button onclick="toggleDark()" style="padding:8px 15px;border-radius:20px;border:none;cursor:pointer">🌙 Mode Sombre / Clair</button></header>
+<div class="nouveau">⭐ <b>Nouveautés de la semaine :</b><br>• COMPTABILITE TSECO 2026 VERSION GRATUITE<br>• LES CREANCES BY MA COMPTABILITE 2026<br>• 100 Exercices corrigés sur l'audit</div>
+<div class="cats" id="cats"></div>
 <p class="count" id="count"></p>
 <div class="grid" id="liste"></div>
+<a class="wa" href="https://wa.me/22389788075?text=Bonjour%20Mister%20Sanogo%2C%20je%20viens%20de%20ton%20site%20Sanogo%20Etudiant">💬 WhatsApp</a>
+<button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Haut</button>
 <script>
 const files=[
 "01_Manuel_controle_de_gestion_renforce_Mali.docx",
@@ -123,14 +135,34 @@ const files=[
 "Étude du système de plan comptable au Mali.docx",
 "Études des réductions financières en comptabilités.docx"
 ];
+let catActuelle="Tous";
+function getCat(f){
+let l=f.toLowerCase();
+if(l.includes("ohada")||l.includes("acte-uniforme")||l.includes("societ")) return "OHADA";
+if(l.includes("grh")||l.includes("recrutement")||l.includes("carrière")||l.includes("formation")||l.includes("rémunération")) return "GRH";
+if(l.includes("math")||l.includes("primitive")||l.includes("intégrale")||l.includes("fonction")) return "Maths";
+if(l.includes("sujet")||l.includes("annales")||l.includes("examen")||l.includes("concours")||l.includes("compo")) return "Examens";
+if(l.includes("entrepren")) return "Entrepreneuriat";
+return "Compta";
+}
+let cats=["Tous","Compta","OHADA","GRH","Maths","Examens","Entrepreneuriat"];
+document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tous'?'active':''}">${c}</button>`).join('');
+function setCat(c,btn){
+catActuelle=c;
+document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active'); filtrer();
+}
 function afficher(liste){
 document.getElementById('count').innerText = liste.length + " documents trouvés";
-document.getElementById('liste').innerHTML = liste.map(f=>`<div class="card"><h3>📄 ${f}</h3><a href="${encodeURIComponent(f)}">📥 Télécharger</a></div>`).join('');
+document.getElementById('liste').innerHTML = liste.map(f=>`<div class="card"><h3>📄 ${f}</h3><span style="font-size:12px;color:#888">📂 ${getCat(f)}</span><br><br><a href="${encodeURIComponent(f)}">📥 Télécharger</a></div>`).join('');
 }
 function filtrer(){
 let q=document.getElementById('search').value.toLowerCase();
-afficher(files.filter(f=>f.toLowerCase().includes(q)));
+let l=files.filter(f=>f.toLowerCase().includes(q));
+if(catActuelle!=="Tous") l=l.filter(f=>getCat(f)===catActuelle);
+afficher(l);
 }
+function toggleDark(){document.body.classList.toggle('dark')}
 afficher(files);
 </script>
 </body>
