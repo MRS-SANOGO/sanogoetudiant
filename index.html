@@ -8,8 +8,10 @@
 body{font-family:Arial;background:#f2f5f9;margin:0}
 body.dark{background:#1a1a1a;color:white}
 body.dark .card{background:#2a2a2a;color:white}
+body.dark .def{background:#2a2a2a;color:white}
 header{background:#0b6e4f;color:white;text-align:center;padding:20px 15px;position:sticky;top:0;z-index:10}
 header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:none;margin-top:10px;font-size:16px}
+.pub{background:#fff;border:2px dashed #ff9800;padding:12px;text-align:center;max-width:670px;margin:15px auto;border-radius:12px}
 .cats{padding:10px;text-align:center;overflow-x:auto;white-space:nowrap}
 .cats button{padding:8px 14px;border-radius:20px;border:1px solid #0b6e4f;background:white;margin:3px;cursor:pointer;font-weight:bold}
 .cats button.active{background:#0b6e4f;color:white}
@@ -19,151 +21,84 @@ header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:no
 .card a{background:#0b6e4f;color:white;padding:10px 15px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:bold}
 .count{text-align:center;color:#555}
 .nouveau{background:#fff3cd;border:1px solid #ffc107;padding:12px;border-radius:12px;max-width:670px;margin:15px auto}
+.orange{background:#ff6600;color:white;padding:15px;border-radius:12px;max-width:670px;margin:15px auto;text-align:center}
+.orange button{background:white;color:#ff6600;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin:5px}
+.defbox{max-width:700px;margin:15px auto;padding:0 15px}
+.def{background:white;padding:15px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:20}
 .topbtn{position:fixed;bottom:20px;left:20px;background:#0b6e4f;color:white;padding:10px 14px;border-radius:20px;border:none;cursor:pointer}
+.tab{padding:10px 18px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;margin:3px}
+.tab.active{background:#0b6e4f;color:white}
 </style>
 </head>
 <body>
-<header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p><input id="search" placeholder="🔍 Cherche un document..." oninput="filtrer()"><br><br><button onclick="toggleDark()" style="padding:8px 15px;border-radius:20px;border:none;cursor:pointer">🌙 Mode Sombre / Clair</button></header>
+<header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p><input id="search" placeholder="🔍 Cherche un document ou une définition..." oninput="filtrer()"><br><br><button onclick="toggleDark()" style="padding:8px 15px;border-radius:20px;border:none;cursor:pointer">🌙 Mode Sombre / Clair</button></header>
+
+<div class="pub">📢 <b>PUBLICITÉ</b><br><span style="font-size:13px">Votre publicité ici - Contactez Mister Sanogo sur WhatsApp : 89788075<br><small>Espace réservé aux annonceurs de Sikasso</small></span></div>
+
+<div class="orange">🧡 <b>SOUTENIR MISTER SANOGO</b><br>Tous les documents sont gratuits. Si tu veux soutenir, envoie un cadeau avec Orange Money<br><b style="font-size:22px">82804802</b><br><small>Nom : Aguibou Sanogo</small><br><button onclick="copierNum()">📋 Copier le numéro Orange Money</button><a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20soutenir%20Sanogo%20Etudiant%20avec%20Orange%20Money" style="background:#25D366;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px">🧡 Envoyer la capture sur WhatsApp</a><br><small id="copieMsg"></small><br><small>1. Envoie à 82804802 sur Orange Money<br>2. Envoie la capture sur WhatsApp 89788075</small></div>
+
+<div style="text-align:center;margin-top:15px"><button class="tab active" id="tabDoc" onclick="showTab('doc')">📄 Documents</button><button class="tab" id="tabDef" onclick="showTab('def')">📖 Définitions & Cours</button></div>
+
+<div id="partieDoc">
 <div class="nouveau">⭐ <b>Nouveautés de la semaine :</b><br>• COMPTABILITE TSECO 2026 VERSION GRATUITE<br>• LES CREANCES BY MA COMPTABILITE 2026<br>• 100 Exercices corrigés sur l'audit</div>
 <div class="cats" id="cats"></div>
 <p class="count" id="count"></p>
 <div class="grid" id="liste"></div>
+</div>
+
+<div id="partieDef" style="display:none">
+<div class="defbox" id="listeDef"></div>
+</div>
+
 <a class="wa" href="https://wa.me/22389788075?text=Bonjour%20Mister%20Sanogo%2C%20je%20viens%20de%20ton%20site%20Sanogo%20Etudiant">💬 WhatsApp</a>
 <button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Haut</button>
+
 <script>
-const files=[
-"01_Manuel_controle_de_gestion_renforce_Mali.docx",
-"02_Manuel_entrepreneuriat_general_Mali.docx",
-"03_Guide_projet_tutore_Mali.docx",
-"100 Exercices corrigés sur l'audit.pdf",
-"Acte-uniforme-relatif-droit-comptable-information-financiere-JAN-2017-JO.pdf",
-"Analyse Financière -1.pdf",
-"Annales Compta BT1 de 2012 à 2022 (1).pdf",
-"BILAN DE L'ENTITE - Copie.docx",
-"Bilan Exercices et Corrigés (1).pdf",
-"COMPTA ANALYTIQUE IV-1.docx",
-"COMPTABILITE I.docx",
-"COMPTABILITE TSECO 2026 VERSION GRATUITE (1).pdf",
-"COMPTABILITE_OHADA_NIVEAU_III.docx",
-"Calcul de TAAM et TAG VC - Copie.pdf",
-"Chapitre 1_Qu est ce que la GRH - Copie.pdf",
-"Chapitre 2_Recrutement - Copie.pdf",
-"Chapitre 3_ Gestion de carrière - Copie.pdf",
-"Chapitre 4_ Evaluation - Copie.pdf",
-"Chapitre 5_ Formation - Copie.pdf",
-"Chapitre 6_ Gestion Prévisionnelle des Emplois et des Compétences.pdf",
-"Chapitre 7_La rémunération - Copie.pdf",
-"Chapitre-1-et-Chapitre-2-Economie-dEntreprise-2SFC-Section-B_ - Copie.pdf",
-"Chapitre4 Les comptes.pdf",
-"Compo 2 TSECO 23 24 définitif - Copie.pdf",
-"Compta Géné (Copain JO)-1.pdf",
-"Comptabilite_Analytique_S2_L1_04_25.pdf",
-"Comptabilité Générale 1è TC. Fini.docx",
-"Comptabilité-générale-1-cours-06(0) - Copie.pdf",
-"Corrigé_Exercice 2 - Copie.pdf",
-"Corrigé_Exercice 4 - Copie.pdf",
-"Cours Droit des sociétés 2425- CFA L1 S2 Complet.pdf",
-"Cours de Math Fin et de la Statisque BT1-2 (1).pdf",
-"Cours-de-Gestion-des-entreprises-2LMD-SFC-Section-B-2019 - Copie.pdf",
-"Cours_Comptabilité_Générale_CFAL1_24-25 - Copie.pdf",
-"DIX Synthèses TSECO.pdf",
-"Doc1 Réaliser par Mister Sanogo.docx",
-"Document des éudiants Amort. 1.docx",
-"EXO Compta FC1 (2).pdf",
-"EXO Compta FC1(0).pdf",
-"Enregistrement Comptable.pdf",
-"Entreprenariat. brochure de consultation.docx",
-"Etude de la concordance.docx",
-"Etudes des comptes(0) - Copie.pdf",
-"Evaluation_Rendement.xlsx",
-"Exercice 1.pdf",
-"Exercice 2.pdf",
-"Exercice 3-1.pdf",
-"Exercice 4.pdf",
-"Exercice 5-1.pdf",
-"Exercice 6-1.pdf",
-"Exercice 7.pdf",
-"Exercice 8.pdf",
-"Exercice 9_revisé.pdf",
-"Exercice. Primitive intégraledocx - Copie (1).pdf",
-"Exercices Primitives - Intégrales - Copie.pdf",
-"FLUX selon le SYSCOHADA en EXO - Copie - Copie.pdf",
-"FLUX selon le SYSCOHADA en EXO - Copie.docx",
-"Fiche de TD comptabilite générale_CFAL1_24-25-1 - Copie (1).pdf",
-"Flux selon SYSCOHADA Révisé - Copie (2).pdf",
-"Flux selon SYSCOHADA Révisé.pdf",
-"LE COMPTE.docx",
-"LES ACQUISITIONS D'IMMOBILISATIONS(1) - Copie.docx",
-"LES CREANCES BY MA COMPTABILITE 2026.pdf",
-"Liasse fiscale _ déclarations 2050, 2051 et 2033A.pdf",
-"Methodes_Calcul_Prix_Cession_Mali.pdf",
-"Nouvel acte uniforme OHADA Droit comptable (1).pdf",
-"Ohada-Acte-Uniforme-2010-droit-commercial - Copie.pdf",
-"Ohada-Acte-Uniforme-2014-Societes-commerciales-GIE-1 - Copie.pdf",
-"Sociétés commerciales et GIE OHADA.pdf",
-"Sujet BT1 de 2019 (1).pdf",
-"Syntheses - Copie.pdf",
-"TD et corrigé de Compta publique ISPRIC.pdf",
-"TD2 _CFA_L1_S2_24_25 - Copie.pdf",
-"TD_1_CFA_L1 _24_25.pdf",
-"TD_EOE_2018-2019_L1_S2 FASSO.pdf",
-"anciens-sujets-comptabilite-societes-mali.pdf",
-"anciens-sujets-concours-comptabilite-mali.pdf",
-"anciens-sujets-concours-fonction-publique-mali.pdf",
-"anciens-sujets-enseignants-comptables-mali.pdf",
-"cpte 2.docx",
-"duree-immobilisations-mali.pdf",
-"ecritures_determination_resultat_mali_syscohada.pdf",
-"fonction.pdf",
-"mali-jo-1997-09.pdf",
-"vosdroits_F23460.pdf",
-"vosdroits_F23510.pdf",
-"vosdroits_F23575.pdf",
-"vosdroits_F31909.pdf",
-"vosdroits_F32919.pdf",
-"vosdroits_F32966.pdf",
-"vosdroits_F36006.pdf",
-"vosdroits_F36203.pdf",
-"vosdroits_F36210.pdf",
-"vosdroits_F36211.pdf",
-"vosdroits_F36212.pdf",
-"vosdroits_F36215.pdf",
-"vosdroits_F38559.pdf",
-"vosdroits_F38564.pdf",
-"vosdroits_R18655.pdf",
-"Étude du système de plan comptable au Mali.docx",
-"Études des réductions financières en comptabilités.docx"
+const defs=[
+{t:"Comptabilité",d:"Définition : Technique d'enregistrement des opérations d'une entreprise.",c:"Caractéristiques : 1. Elle est obligatoire. 2. Elle est chronologique. 3. Elle utilise le plan comptable SYSCOHADA."},
+{t:"Bilan",d:"Définition : Tableau qui montre ce que l'entreprise possède et ce qu'elle doit à une date donnée.",c:"Caractéristiques : Actif = Passif. Il a 2 parties : Actif à gauche, Passif à droite. Il est établi à la fin de l'exercice."},
+{t:"Actif",d:"Définition : Tout ce que l'entreprise possède : argent, stocks, bâtiments, créances.",c:"Caractéristiques : Il est classé du moins liquide au plus liquide. Exemple : Immobilisations, Stocks, Créances, Banque."},
+{t:"Passif",d:"Définition : Tout ce que l'entreprise doit : dettes, capital, emprunts.",c:"Caractéristiques : Il montre l'origine des fonds. Exemple : Capital, Réserves, Dettes fournisseurs, Emprunts."},
+{t:"Charge",d:"Définition : Dépense qui fait diminuer le résultat de l'entreprise.",c:"Caractéristiques : Exemple : Salaire, Loyer, Achat de marchandises. Elle est enregistrée au Débit."},
+{t:"Produit",d:"Définition : Gain qui fait augmenter le résultat de l'entreprise.",c:"Caractéristiques : Exemple : Vente de marchandises, Prestations. Il est enregistré au Crédit."},
+{t:"Amortissement",d:"Définition : Perte de valeur d'un bien à cause de son utilisation dans le temps.",c:"Caractéristiques : Il est calculé chaque année. Il concerne les immobilisations. Exemple : Voiture, Ordinateur."},
+{t:"OHADA",d:"Définition : Organisation pour l'Harmonisation en Afrique du Droit des Affaires.",c:"Caractéristiques : 17 pays membres. Elle a créé le SYSCOHADA. Elle uniformise les règles comptables."},
+{t:"SYSCOHADA",d:"Définition : Système Comptable OHADA, les règles comptables à suivre au Mali et dans l'espace OHADA.",c:"Caractéristiques : Plan de comptes en 9 classes. Bilan, Compte de résultat, TAFIRE obligatoires."},
+{t:"GRH - Gestion des Ressources Humaines",d:"Définition : Gestion des personnes dans l'entreprise : recrutement, formation, paie.",c:"Caractéristiques : Recrutement, Formation, Évaluation, Rémunération, Gestion de carrière."},
+{t:"Entrepreneuriat",d:"Définition : Créer et gérer sa propre entreprise.",c:"Caractéristiques : Prise de risque, Innovation, Recherche de profit, Création d'emploi."},
+{t:"Compte de Résultat",d:"Définition : Document qui montre si l'entreprise a gagné ou perdu pendant l'année.",c:"Caractéristiques : Produits - Charges = Résultat. Si Résultat > 0 : Bénéfice. Si < 0 : Perte."},
+{t:"TVA",d:"Définition : Taxe sur la Valeur Ajoutée, payée par le consommateur final.",c:"Caractéristiques : Au Mali : 18%. TVA collectée - TVA déductible = TVA à payer."},
+{t:"Stock",d:"Définition : Marchandises ou matières gardées dans l'entreprise pour être vendues ou utilisées.",c:"Caractéristiques : Stock initial + Achats - Ventes = Stock final. Il fait partie de l'Actif."},
+{t:"Créance",d:"Définition : Argent que les clients doivent à l'entreprise.",c:"Caractéristiques : C'est un droit. Elle est dans l'Actif. Exemple : Client qui n'a pas encore payé."}
 ];
-let catActuelle="Tous";
-function getCat(f){
-let l=f.toLowerCase();
-if(l.includes("ohada")||l.includes("acte-uniforme")||l.includes("societ")) return "OHADA";
-if(l.includes("grh")||l.includes("recrutement")||l.includes("carrière")||l.includes("formation")||l.includes("rémunération")) return "GRH";
-if(l.includes("math")||l.includes("primitive")||l.includes("intégrale")||l.includes("fonction")) return "Maths";
-if(l.includes("sujet")||l.includes("annales")||l.includes("examen")||l.includes("concours")||l.includes("compo")) return "Examens";
-if(l.includes("entrepren")) return "Entrepreneuriat";
-return "Compta";
+function showTab(t){
+document.getElementById('partieDoc').style.display=t==='doc'?'block':'none';
+document.getElementById('partieDef').style.display=t==='def'?'block':'none';
+document.getElementById('tabDoc').classList.toggle('active',t==='doc');
+document.getElementById('tabDef').classList.toggle('active',t==='def');
 }
+function copierNum(){navigator.clipboard.writeText('82804802');document.getElementById('copieMsg').innerText='✅ Numéro copié : 82804802';}
+const files=[
+"01_Manuel_controle_de_gestion_renforce_Mali.docx","02_Manuel_entrepreneuriat_general_Mali.docx","03_Guide_projet_tutore_Mali.docx","100 Exercices corrigés sur l'audit.pdf","Acte-uniforme-relatif-droit-comptable-information-financiere-JAN-2017-JO.pdf","Analyse Financière -1.pdf","Annales Compta BT1 de 2012 à 2022 (1).pdf","BILAN DE L'ENTITE - Copie.docx","Bilan Exercices et Corrigés (1).pdf","COMPTA ANALYTIQUE IV-1.docx","COMPTABILITE I.docx","COMPTABILITE TSECO 2026 VERSION GRATUITE (1).pdf","COMPTABILITE_OHADA_NIVEAU_III.docx","Calcul de TAAM et TAG VC - Copie.pdf","Chapitre 1_Qu est ce que la GRH - Copie.pdf","Chapitre 2_Recrutement - Copie.pdf","Chapitre 3_ Gestion de carrière - Copie.pdf","Chapitre 4_ Evaluation - Copie.pdf","Chapitre 5_ Formation - Copie.pdf","Chapitre 6_ Gestion Prévisionnelle des Emplois et des Compétences.pdf","Chapitre 7_La rémunération - Copie.pdf","Chapitre-1-et-Chapitre-2-Economie-dEntreprise-2SFC-Section-B_ - Copie.pdf","Chapitre4 Les comptes.pdf","Compo 2 TSECO 23 24 définitif - Copie.pdf","Compta Géné (Copain JO)-1.pdf","Comptabilite_Analytique_S2_L1_04_25.pdf","Comptabilité Générale 1è TC. Fini.docx","Comptabilité-générale-1-cours-06(0) - Copie.pdf","Corrigé_Exercice 2 - Copie.pdf","Corrigé_Exercice 4 - Copie.pdf","Cours Droit des sociétés 2425- CFA L1 S2 Complet.pdf","Cours de Math Fin et de la Statisque BT1-2 (1).pdf","Cours-de-Gestion-des-entreprises-2LMD-SFC-Section-B-2019 - Copie.pdf","Cours_Comptabilité_Générale_CFAL1_24-25 - Copie.pdf","DIX Synthèses TSECO.pdf","Doc1 Réaliser par Mister Sanogo.docx","Document des éudiants Amort. 1.docx","EXO Compta FC1 (2).pdf","EXO Compta FC1(0).pdf","Enregistrement Comptable.pdf","Entreprenariat. brochure de consultation.docx","Etude de la concordance.docx","Etudes des comptes(0) - Copie.pdf","Evaluation_Rendement.xlsx","Exercice 1.pdf","Exercice 2.pdf","Exercice 3-1.pdf","Exercice 4.pdf","Exercice 5-1.pdf","Exercice 6-1.pdf","Exercice 7.pdf","Exercice 8.pdf","Exercice 9_revisé.pdf","Exercice. Primitive intégraledocx - Copie (1).pdf","Exercices Primitives - Intégrales - Copie.pdf","FLUX selon le SYSCOHADA en EXO - Copie - Copie.pdf","FLUX selon le SYSCOHADA en EXO - Copie.docx","Fiche de TD comptabilite générale_CFAL1_24-25-1 - Copie (1).pdf","Flux selon SYSCOHADA Révisé - Copie (2).pdf","Flux selon SYSCOHADA Révisé.pdf","LE COMPTE.docx","LES ACQUISITIONS D'IMMOBILISATIONS(1) - Copie.docx","LES CREANCES BY MA COMPTABILITE 2026.pdf","Liasse fiscale _ déclarations 2050, 2051 et 2033A.pdf","Methodes_Calcul_Prix_Cession_Mali.pdf","Nouvel acte uniforme OHADA Droit comptable (1).pdf","Ohada-Acte-Uniforme-2010-droit-commercial - Copie.pdf","Ohada-Acte-Uniforme-2014-Societes-commerciales-GIE-1 - Copie.pdf","Sociétés commerciales et GIE OHADA.pdf","Sujet BT1 de 2019 (1).pdf","Syntheses - Copie.pdf","TD et corrigé de Compta publique ISPRIC.pdf","TD2 _CFA_L1_S2_24_25 - Copie.pdf","TD_1_CFA_L1 _24_25.pdf","TD_EOE_2018-2019_L1_S2 FASSO.pdf","anciens-sujets-comptabilite-societes-mali.pdf","anciens-sujets-concours-comptabilite-mali.pdf","anciens-sujets-concours-fonction-publique-mali.pdf","anciens-sujets-enseignants-comptables-mali.pdf","cpte 2.docx","duree-immobilisations-mali.pdf","ecritures_determination_resultat_mali_syscohada.pdf","fonction.pdf","mali-jo-1997-09.pdf","vosdroits_F23460.pdf","vosdroits_F23510.pdf","vosdroits_F23575.pdf","vosdroits_F31909.pdf","vosdroits_F32919.pdf","vosdroits_F32966.pdf","vosdroits_F36006.pdf","vosdroits_F36203.pdf","vosdroits_F36210.pdf","vosdroits_F36211.pdf","vosdroits_F36212.pdf","vosdroits_F36215.pdf","vosdroits_F38559.pdf","vosdroits_F38564.pdf","vosdroits_R18655.pdf","Étude du système de plan comptable au Mali.docx","Études des réductions financières en comptabilités.docx"];
+let catActuelle="Tous";
+function getCat(f){let l=f.toLowerCase();if(l.includes("ohada")||l.includes("acte-uniforme")||l.includes("societ"))return"OHADA";if(l.includes("grh")||l.includes("recrutement")||l.includes("carrière")||l.includes("formation")||l.includes("rémunération"))return"GRH";if(l.includes("math")||l.includes("primitive")||l.includes("intégrale")||l.includes("fonction"))return"Maths";if(l.includes("sujet")||l.includes("annales")||l.includes("examen")||l.includes("concours")||l.includes("compo"))return"Examens";if(l.includes("entrepren"))return"Entrepreneuriat";return"Compta";}
 let cats=["Tous","Compta","OHADA","GRH","Maths","Examens","Entrepreneuriat"];
 document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tous'?'active':''}">${c}</button>`).join('');
-function setCat(c,btn){
-catActuelle=c;
-document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active'); filtrer();
-}
-function afficher(liste){
-document.getElementById('count').innerText = liste.length + " documents trouvés";
-document.getElementById('liste').innerHTML = liste.map(f=>`<div class="card"><h3>📄 ${f}</h3><span style="font-size:12px;color:#888">📂 ${getCat(f)}</span><br><br><a href="${encodeURIComponent(f)}">📥 Télécharger</a></div>`).join('');
-}
+function setCat(c,btn){catActuelle=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filtrer();}
+function afficher(liste){document.getElementById('count').innerText=liste.length+" documents trouvés";document.getElementById('liste').innerHTML=liste.map(f=>`<div class="card"><h3>📄 ${f}</h3><span style="font-size:12px;color:#888">📂 ${getCat(f)}</span><br><br><a href="${encodeURIComponent(f)}">📥 Télécharger</a></div>`).join('');}
+function afficherDef(liste){document.getElementById('listeDef').innerHTML=liste.map(d=>`<div class="def"><h3>📖 ${d.t}</h3><p>${d.d}</p><p><b>${d.c}</b></p></div>`).join('');}
 function filtrer(){
 let q=document.getElementById('search').value.toLowerCase();
 let l=files.filter(f=>f.toLowerCase().includes(q));
-if(catActuelle!=="Tous") l=l.filter(f=>getCat(f)===catActuelle);
+if(catActuelle!=="Tous")l=l.filter(f=>getCat(f)===catActuelle);
 afficher(l);
+let dl=defs.filter(d=>(d.t+d.d+d.c).toLowerCase().includes(q));
+afficherDef(dl);
+if(q.length>0 && dl.length>0){showTab('def');}
 }
 function toggleDark(){document.body.classList.toggle('dark')}
-afficher(files);
+afficher(files);afficherDef(defs);
 </script>
 </body>
 </html>
