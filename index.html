@@ -11,11 +11,10 @@ body.dark .card{background:#2a2a2a;color:white}
 body.dark .def{background:#2a2a2a;color:white}
 header{background:#0b6e4f;color:white;text-align:center;padding:20px 15px;position:sticky;top:0;z-index:10}
 header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:none;margin-top:10px;font-size:16px}
-.affiche{max-width:670px;margin:15px auto;text-align:center}
-.affiche img{width:100%;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.banniere{background:linear-gradient(135deg,#0b6e4f,#ff6600);color:white;padding:25px 15px;border-radius:12px;max-width:670px;margin:15px auto;text-align:center}
+.banniere h2{margin:0;font-size:26px}
+.banniere p{margin:8px 0}
 .pub{background:#fff;border:2px dashed #ff9800;padding:12px;text-align:center;max-width:670px;margin:15px auto;border-radius:12px}
-.pub-image{background:#000;padding:10px;border-radius:12px;max-width:670px;margin:15px auto;text-align:center;color:white}
-.pub-image img{width:100%;border-radius:10px}
 .cats{padding:10px;text-align:center;overflow-x:auto;white-space:nowrap}
 .cats button{padding:8px 14px;border-radius:20px;border:1px solid #0b6e4f;background:white;margin:3px;cursor:pointer;font-weight:bold}
 .cats button.active{background:#0b6e4f;color:white}
@@ -40,22 +39,17 @@ header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:no
 <body>
 <header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p><input id="search" placeholder="🔍 Cherche un document ou une définition..." oninput="filtrer()"><br><br><button onclick="toggleDark()" style="padding:8px 15px;border-radius:20px;border:none;cursor:pointer">🌙 Mode Sombre / Clair</button></header>
 
-<!-- 🖼️ AFFICHE PRINCIPALE - COMME LA PREMIERE -->
-<div class="affiche">
-<img src="https://mrs-sanogo.github.io/sanogoetudiant/affiche.jpg" alt="Sanogo Etudiant">
-<br><a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20m'inscrire%20pour%20les%20cours%20d'étude" style="background:#25D366;color:white;padding:12px 20px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:10px">📲 S'inscrire sur WhatsApp 89788075</a>
+<!-- 🖼️ BANNIERE IMAGE REMPLACEE PAR BANNIERE COULEUR - S'AFFICHE TOUJOURS -->
+<div class="banniere">
+<h2>🎓 SANOGO ETUDIANT</h2>
+<p><b>Étudie avec Mister Sanogo</b></p>
+<p>📚 Documents Gratuits - Compta, OHADA, GRH, Maths</p>
+<p>📍 Sikasso, Mali</p>
+<br><a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20m'inscrire%20pour%20les%20cours%20d'étude" style="background:#25D366;color:white;padding:12px 20px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block">📲 S'inscrire sur WhatsApp 89788075</a>
+<br><br><small>🧡 Soutien Orange Money : 82804802</small>
 </div>
 
-<!-- 🖼️ PUBLICITE IMAGE ETUDE - ANCIENNE VIDEO TRANSFORMEE EN IMAGE -->
-<div class="pub-image">
-📢 <b>PUBLICITÉ - ÉTUDE</b><br>
-<small>🎓 Étudie avec Mister Sanogo - Compta, OHADA, GRH, Maths</small><br><br>
-<img src="https://mrs-sanogo.github.io/sanogoetudiant/affiche.jpg" alt="Publicité Etude Sanogo Etudiant">
-<br><p style="font-size:13px">🎓 <b>Tu veux réussir tes examens ?</b><br>Rejoins Sanogo Etudiant - Documents gratuits + Cours expliqués<br>📱 WhatsApp : 89788075</p>
-<a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20m'inscrire%20pour%20les%20cours%20d'étude" style="background:#25D366;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block">📲 S'inscrire sur WhatsApp</a>
-</div>
-
-<div class="pub">📢 <b>PUBLICITÉ TEXTE</b><br><span style="font-size:13px">Votre publicité ici - Contactez Mister Sanogo sur WhatsApp : 89788075</span></div>
+<div class="pub">📢 <b>PUBLICITÉ - ÉTUDE</b><br><span style="font-size:13px">🎓 Tu veux réussir tes examens ? Rejoins Sanogo Etudiant<br>Documents gratuits + Cours expliqués<br>📱 WhatsApp : 89788075</span></div>
 
 <div class="orange">🧡 <b>SOUTENIR MISTER SANOGO</b><br>Tous les documents sont gratuits. Si tu veux soutenir, envoie un cadeau avec Orange Money<br><b style="font-size:22px">82804802</b><br><small>Nom : Aguibou Sanogo</small><br><button onclick="copierNum()">📋 Copier le numéro Orange Money</button><a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20soutenir%20Sanogo%20Etudiant%20avec%20Orange%20Money" style="background:#25D366;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px">🧡 Envoyer la capture sur WhatsApp</a><br><small id="copieMsg"></small><br><small>1. Envoie à 82804802 sur Orange Money<br>2. Envoie la capture sur WhatsApp 89788075</small></div>
 
@@ -106,7 +100,7 @@ function afficher(liste){document.getElementById('count').innerText=liste.length
 function afficherDef(liste){document.getElementById('listeDef').innerHTML=liste.map(d=>`<div class="def"><h3>📖 ${d.t}</h3><p><b>1. Définition :</b> ${d.d}</p><p><b>2. Caractéristiques :</b> ${d.c}</p><p><b>3. Objectifs :</b> ${d.o}</p><p><b>4. Rôle :</b> ${d.r}</p><p><b>5. Importance :</b> ${d.i}</p><p><b>6. Différents Types :</b> ${d.ty}</p><p><b>7. Procédure :</b> ${d.pr}</p><p><b>8. Propriété :</b> ${d.prop}</p><p><b>9. Description :</b> ${d.desc}</p></div>`).join('');}
 function filtrer(){let q=document.getElementById('search').value.toLowerCase();let l=files.filter(f=>f.name.toLowerCase().includes(q));if(catActuelle!=="Tous")l=l.filter(f=>getCat(f.name)===catActuelle);afficher(l);let dl=defs.filter(d=>(d.t+d.d+d.c+d.o+d.r+d.i+d.ty+d.pr+d.prop+d.desc).toLowerCase().includes(q));afficherDef(dl);if(q.length>0 && dl.length>0){showTab('def');}}
 function toggleDark(){document.body.classList.toggle('dark')}
-async function chargerFichiers(){try{let res=await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/?per_page=100`);let data=await res.json();files=data.filter(f=>f.type==='file' && f.name!=='index.html' && f.name!=='.nojekyll' && !f.name.endsWith('.md') && !f.name.endsWith('.mp4') && f.name!=='affiche.jpg').map(f=>({name:f.name, download_url:f.download_url}));afficher(files);}catch(e){document.getElementById('count').innerText="Erreur : Vérifie ton nom GitHub et ton dépôt en haut du code";}}
+async function chargerFichiers(){try{let res=await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/?per_page=100`);let data=await res.json();files=data.filter(f=>f.type==='file' && f.name!=='index.html' && f.name!=='.nojekyll' && !f.name.endsWith('.md') && !f.name.endsWith('.mp4') && f.name!=='affiche.jpg' && !f.name.endsWith('.webp')).map(f=>({name:f.name, download_url:f.download_url}));afficher(files);}catch(e){document.getElementById('count').innerText="Erreur : Vérifie ton nom GitHub et ton dépôt en haut du code";}}
 afficherDef(defs);chargerFichiers();
 </script>
 </body>
