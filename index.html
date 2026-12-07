@@ -14,8 +14,8 @@ header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:no
 .affiche{max-width:670px;margin:15px auto;text-align:center}
 .affiche img{width:100%;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .pub{background:#fff;border:2px dashed #ff9800;padding:12px;text-align:center;max-width:670px;margin:15px auto;border-radius:12px}
-.pub-video{background:#000;padding:10px;border-radius:12px;max-width:670px;margin:15px auto;text-align:center;color:white}
-.pub-video video{width:100%;border-radius:10px;max-height:380px;background:#000}
+.pub-image{background:#000;padding:10px;border-radius:12px;max-width:670px;margin:15px auto;text-align:center;color:white}
+.pub-image img{width:100%;border-radius:10px}
 .cats{padding:10px;text-align:center;overflow-x:auto;white-space:nowrap}
 .cats button{padding:8px 14px;border-radius:20px;border:1px solid #0b6e4f;background:white;margin:3px;cursor:pointer;font-weight:bold}
 .cats button.active{background:#0b6e4f;color:white}
@@ -40,19 +40,19 @@ header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:no
 <body>
 <header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p><input id="search" placeholder="🔍 Cherche un document ou une définition..." oninput="filtrer()"><br><br><button onclick="toggleDark()" style="padding:8px 15px;border-radius:20px;border:none;cursor:pointer">🌙 Mode Sombre / Clair</button></header>
 
+<!-- 🖼️ AFFICHE PRINCIPALE - COMME LA PREMIERE -->
 <div class="affiche">
 <img src="https://mrs-sanogo.github.io/sanogoetudiant/affiche.jpg" alt="Sanogo Etudiant">
 <br><a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20m'inscrire%20pour%20les%20cours%20d'étude" style="background:#25D366;color:white;padding:12px 20px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:10px">📲 S'inscrire sur WhatsApp 89788075</a>
 </div>
 
-<div class="pub-video">
-📢 <b>PUBLICITÉ - VIDÉO ÉTUDE</b><br>
+<!-- 🖼️ PUBLICITE IMAGE ETUDE - ANCIENNE VIDEO TRANSFORMEE EN IMAGE -->
+<div class="pub-image">
+📢 <b>PUBLICITÉ - ÉTUDE</b><br>
 <small>🎓 Étudie avec Mister Sanogo - Compta, OHADA, GRH, Maths</small><br><br>
-<video controls playsinline preload="metadata" poster="https://mrs-sanogo.github.io/sanogoetudiant/affiche.jpg">
-<source src="https://mrs-sanogo.github.io/sanogoetudiant/pub-etude.mp4" type="video/mp4">
-Votre navigateur ne peut pas lire la vidéo. Téléchargez-la ici : <a href="https://mrs-sanogo.github.io/sanogoetudiant/pub-etude.mp4" style="color:white">Télécharger la vidéo</a>
-</video>
-<br><p style="font-size:13px">🎓 <b>Tu veux réussir tes examens ?</b><br>Rejoins Sanogo Etudiant - Documents gratuits + Cours expliqués</p>
+<img src="https://mrs-sanogo.github.io/sanogoetudiant/affiche.jpg" alt="Publicité Etude Sanogo Etudiant">
+<br><p style="font-size:13px">🎓 <b>Tu veux réussir tes examens ?</b><br>Rejoins Sanogo Etudiant - Documents gratuits + Cours expliqués<br>📱 WhatsApp : 89788075</p>
+<a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20m'inscrire%20pour%20les%20cours%20d'étude" style="background:#25D366;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block">📲 S'inscrire sur WhatsApp</a>
 </div>
 
 <div class="pub">📢 <b>PUBLICITÉ TEXTE</b><br><span style="font-size:13px">Votre publicité ici - Contactez Mister Sanogo sur WhatsApp : 89788075</span></div>
