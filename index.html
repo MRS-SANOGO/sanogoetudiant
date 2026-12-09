@@ -3,105 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sanogo Etudiant</title>
+<title>Sanogo Etudiant - Version Ultime</title>
 <style>
 body{font-family:Arial;background:#f2f5f9;margin:0}
 body.dark{background:#1a1a1a;color:white}
-body.dark .card{background:#2a2a2a;color:white}
-body.dark .def{background:#2a2a2a;color:white}
+body.dark .card, body.dark .box{background:#2a2a2a;color:white}
 header{background:#0b6e4f;color:white;text-align:center;padding:20px 15px;position:sticky;top:0;z-index:10}
 header input{width:90%;max-width:500px;padding:12px;border-radius:20px;border:none;margin-top:10px;font-size:16px}
-.banniere{background:linear-gradient(135deg,#0b6e4f,#ff6600);color:white;padding:25px 15px;border-radius:12px;max-width:670px;margin:15px auto;text-align:center}
-.banniere h2{margin:0;font-size:26px}
-.banniere p{margin:8px 0}
-.pub{background:#fff;border:2px dashed #ff9800;padding:12px;text-align:center;max-width:670px;margin:15px auto;border-radius:12px}
 .cats{padding:10px;text-align:center;overflow-x:auto;white-space:nowrap}
 .cats button{padding:8px 14px;border-radius:20px;border:1px solid #0b6e4f;background:white;margin:3px;cursor:pointer;font-weight:bold}
 .cats button.active{background:#0b6e4f;color:white}
 .grid{max-width:700px;margin:15px auto;padding:0 15px;display:grid;gap:12px}
 .card{background:white;padding:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card h3{margin:0 0 10px;font-size:15px;word-break:break-word}
-.card a{background:#0b6e4f;color:white;padding:10px 15px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:bold}
-.count{text-align:center;color:#555}
+.card h3{margin:0 0 10px;font-size:15px}
+.btn{background:#0b6e4f;color:white;padding:9px 12px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:bold;border:none;cursor:pointer;margin:3px 2px;font-size:13px}
+.btn-orange{background:#FF7900}
+.btn-green{background:#25D366}
+.btn-grey{background:#888}
 .nouveau{background:#fff3cd;border:1px solid #ffc107;padding:12px;border-radius:12px;max-width:670px;margin:15px auto}
-.orange{background:#ff6600;color:white;padding:15px;border-radius:12px;max-width:670px;margin:15px auto;text-align:center}
-.orange button{background:white;color:#ff6600;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin:5px}
-.defbox{max-width:700px;margin:15px auto;padding:0 15px}
-.def{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.def h3{color:#0b6e4f;margin-top:0}
-.def b{color:#0b6e4f}
-.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:20}
+.box{background:white;padding:20px;border-radius:15px;max-width:670px;margin:20px auto;text-align:center}
+.box-orange{background:#FF7900;color:white;padding:20px;border-radius:15px;max-width:670px;margin:20px auto;text-align:center}
+.box-orange a{background:white;color:#FF7900;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:10px}
+footer{background:#0b6e4f;color:white;text-align:center;padding:20px;margin-top:30px}
+.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 18px;border-radius:50px;text-decoration:none;font-weight:bold;z-index:20}
 .topbtn{position:fixed;bottom:20px;left:20px;background:#0b6e4f;color:white;padding:10px 14px;border-radius:20px;border:none;cursor:pointer}
-.tab{padding:10px 18px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;margin:3px}
-.tab.active{background:#0b6e4f;color:white}
+.comment{font-size:13px;background:#f2f5f9;padding:8px;border-radius:8px;margin:5px 0;text-align:left}
+body.dark .comment{background:#3a3a3a}
+#dashboard{display:none;background:#e8f5e9;padding:15px;border-radius:12px;max-width:670px;margin:15px auto;color:#333}
 </style>
 </head>
 <body>
-<header><h1>📚 SANOGO ETUDIANT</h1><p>Tous tes documents gratuits - Sikasso, Mali</p><input id="search" placeholder="🔍 Cherche un document ou une définition..." oninput="filtrer()"><br><br><button onclick="toggleDark()" style="padding:8px 15px;border-radius:20px;border:none;cursor:pointer">🌙 Mode Sombre / Clair</button></header>
 
-<!-- 🖼️ BANNIERE IMAGE REMPLACEE PAR BANNIERE COULEUR - S'AFFICHE TOUJOURS -->
-<div class="banniere">
-<h2>🎓 SANOGO ETUDIANT</h2>
-<p><b>Étudie avec Mister Sanogo</b></p>
-<p>📚 Documents Gratuits - Compta, OHADA, GRH, Maths</p>
-<p>📍 Sikasso, Mali</p>
-<br><a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20m'inscrire%20pour%20les%20cours%20d'étude" style="background:#25D366;color:white;padding:12px 20px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block">📲 S'inscrire sur WhatsApp 89788075</a>
-<br><br><small>🧡 Soutien Orange Money : 82804802</small>
-</div>
+<header>
+<h1>📚 SANOGO ETUDIANT</h1>
+<p>Tous tes documents gratuits - Sikasso, Mali</p>
+<p id="userInfo">👤 Non connecté</p>
+<button onclick="login()" class="btn" style="background:white;color:#0b6e4f">🔐 Se connecter avec Google</button>
+<button onclick="toggleDark()" class="btn" style="background:#333">🌙 Mode Sombre</button>
+<button onclick="voirDashboard()" class="btn" style="background:#ff7a00">📊 Mon Tableau de bord</button>
+<br><br>
+<input id="search" placeholder="🔍 Cherche un document..." oninput="filtrer()">
+</header>
 
-<div class="pub">📢 <b>PUBLICITÉ - ÉTUDE</b><br><span style="font-size:13px">🎓 Tu veux réussir tes examens ? Rejoins Sanogo Etudiant<br>Documents gratuits + Cours expliqués<br>📱 WhatsApp : 89788075</span></div>
+<div class="nouveau" id="nouveautes">⭐ <b>Nouveautés :</b> Chargement...</div>
 
-<div class="orange">🧡 <b>SOUTENIR MISTER SANOGO</b><br>Tous les documents sont gratuits. Si tu veux soutenir, envoie un cadeau avec Orange Money<br><b style="font-size:22px">82804802</b><br><small>Nom : Aguibou Sanogo</small><br><button onclick="copierNum()">📋 Copier le numéro Orange Money</button><a href="https://wa.me/22389788075?text=Bonjour%2C%20je%20veux%20soutenir%20Sanogo%20Etudiant%20avec%20Orange%20Money" style="background:#25D366;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px">🧡 Envoyer la capture sur WhatsApp</a><br><small id="copieMsg"></small><br><small>1. Envoie à 82804802 sur Orange Money<br>2. Envoie la capture sur WhatsApp 89788075</small></div>
-
-<div style="text-align:center;margin-top:15px"><button class="tab active" id="tabDoc" onclick="showTab('doc')">📄 Documents</button><button class="tab" id="tabDef" onclick="showTab('def')">📖 Définitions Complètes</button></div>
-
-<div id="partieDoc">
-<div class="nouveau">⭐ <b>Nouveautés :</b><br>Tes nouveaux fichiers apparaissent ici automatiquement !</div>
 <div class="cats" id="cats"></div>
-<p class="count" id="count">Chargement des documents...</p>
+<p style="text-align:center" id="count"></p>
+<div style="text-align:center">
+<button onclick="afficherFavoris()" class="btn btn-orange">⭐ Voir Mes Favoris (<span id="nbFav">0</span>)</button>
+<button onclick="afficher(files)" class="btn">📚 Voir Tous</button>
+</div>
 <div class="grid" id="liste"></div>
+
+<div id="dashboard">
+<h3>📊 Tableau de bord - Pour toi seul, Mister Sanogo</h3>
+<p>👁️ Visites aujourd'hui : <b id="visites">0</b></p>
+<p>📥 Total téléchargements : <b id="totalDl">0</b></p>
+<p>⭐ Total favoris : <b id="totalFav">0</b></p>
+<p>💬 Total commentaires : <b id="totalCom">0</b></p>
+<p>🏆 Document le plus populaire : <b id="topDoc">-</b></p>
+<button onclick="document.getElementById('dashboard').style.display='none'" class="btn">Fermer</button>
 </div>
 
-<div id="partieDef" style="display:none">
-<div class="defbox" id="listeDef"></div>
+<div class="box-orange">
+<h3>🧡 Soutenir Sanogo Etudiant</h3>
+<p style="font-size:22px"><b>Orange Money : 70 00 00 00</b></p>
+<p>Nom : Aguibou Sanogo - Montant libre : 500F, 1000F...</p>
+<a href="https://wa.me/22370000000?text=Bonjour%20j'ai%20fait%20un%20don%20Orange%20Money">✅ J'ai payé, je te préviens</a>
 </div>
 
-<a class="wa" href="https://wa.me/22389788075?text=Bonjour%20Mister%20Sanogo%2C%20je%20viens%20de%20ton%20site%20Sanogo%20Etudiant">💬 WhatsApp</a>
+<div class="box">
+<h3>👨‍🎓 Qui suis-je ?</h3>
+<p><b>Aguibou Sanogo</b>, étudiant à Sikasso. J'ai créé ce site pour aider tous les étudiants du Mali.</p>
+<p>📍 Sikasso, Mali | 📧 sanogoetudiant@gmail.com</p>
+</div>
+
+<footer><b>SANOGO ETUDIANT © 2026</b><br>WhatsApp : 70 00 00 00 | Orange Money : 70 00 00 00</footer>
+
+<a class="wa" href="https://wa.me/22370000000?text=Bonjour%20Mister%20Sanogo">💬 WhatsApp</a>
 <button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Haut</button>
 
 <script>
-const GITHUB_USER = "MRS-SANOGO";
-const GITHUB_REPO = "sanogoetudiant";
-const defs=[
-{t:"Comptabilité",d:"Technique d'enregistrement des opérations d'une entreprise.",c:"1. Elle est obligatoire. 2. Elle est chronologique. 3. Elle utilise le SYSCOHADA.",o:"Enregistrer, classer et résumer les opérations pour connaître le résultat.",r:"Donner une image fidèle de l'entreprise au chef, à l'État et à la banque.",i:"Très importante : sans comptabilité, on ne sait pas si on gagne ou si on perd.",ty:"Comptabilité générale, Comptabilité analytique, Comptabilité publique, Comptabilité des sociétés.",pr:"1. Collecter les pièces (facture, reçu). 2. Enregistrer au journal. 3. Reporter au grand livre. 4. Faire la balance. 5. Faire le bilan.",prop:"Elle doit être sincère, régulière, fidèle et claire.",desc:"La comptabilité est comme le cahier du boutiquier, mais en version professionnelle."},
-{t:"Bilan",d:"Tableau qui montre ce que l'entreprise possède et ce qu'elle doit à une date donnée.",c:"Actif = Passif. 2 parties : Actif à gauche, Passif à droite.",o:"Connaître la situation de l'entreprise à une date précise.",r:"Montrer la richesse de l'entreprise et ses dettes.",i:"Il permet à la banque de décider si elle peut prêter de l'argent.",ty:"Bilan d'ouverture, Bilan de clôture, Bilan prévisionnel, Bilan fonctionnel.",pr:"1. Inventaire des biens. 2. Classer en Actif et Passif. 3. Vérifier Actif = Passif.",prop:"Il doit être équilibré et sincère.",desc:"Le bilan est comme une photo de l'entreprise le 31 décembre."},
-{t:"Actif",d:"Tout ce que l'entreprise possède : argent, stocks, bâtiments, créances.",c:"Classé du moins liquide au plus liquide.",o:"Montrer les biens et droits de l'entreprise.",r:"Permettre de produire et de vendre.",i:"Sans actif, l'entreprise ne peut pas travailler.",ty:"Actif immobilisé et Actif circulant.",pr:"1. Acheter le bien. 2. L'enregistrer. 3. L'utiliser ou le vendre.",prop:"Il appartient à l'entreprise et a une valeur.",desc:"L'actif, c'est la richesse de l'entreprise."},
-{t:"Passif",d:"Tout ce que l'entreprise doit : dettes, capital, emprunts.",c:"Il montre l'origine des fonds.",o:"Montrer d'où vient l'argent de l'entreprise.",r:"Financer l'actif de l'entreprise.",i:"Il permet de savoir à qui l'entreprise doit de l'argent.",ty:"Capitaux propres et Dettes.",pr:"1. Apporter du capital. 2. Emprunter. 3. Rembourser.",prop:"Il doit toujours être égal à l'Actif.",desc:"Le passif, c'est l'autre côté du bilan."},
-{t:"Charge",d:"Dépense qui fait diminuer le résultat de l'entreprise.",c:"Exemple : Salaire, Loyer, Achat. Enregistrée au Débit.",o:"Mesurer ce que l'entreprise a dépensé.",r:"Réduire le bénéfice, mais nécessaire pour fonctionner.",i:"Trop de charges = perte.",ty:"Charges d'exploitation, financières, exceptionnelles.",pr:"1. Payer. 2. Enregistrer. 3. Mettre dans le compte de résultat.",prop:"Elle est toujours enregistrée au Débit.",desc:"La charge, c'est tout ce que tu paies pour faire marcher ton business."},
-{t:"Produit",d:"Gain qui fait augmenter le résultat de l'entreprise.",c:"Exemple : Vente, Prestations. Enregistré au Crédit.",o:"Mesurer ce que l'entreprise a gagné.",r:"Augmenter le bénéfice.",i:"Sans produit, l'entreprise meurt.",ty:"Produits d'exploitation, financiers, exceptionnels.",pr:"1. Vendre. 2. Faire la facture. 3. Enregistrer au Crédit.",prop:"Il est toujours enregistré au Crédit.",desc:"Le produit, c'est l'argent qui entre quand tu vends."},
-{t:"Amortissement",d:"Perte de valeur d'un bien à cause de son utilisation dans le temps.",c:"Calculé chaque année. Concerne les immobilisations.",o:"Répartir le coût du bien sur sa durée de vie.",r:"Ne pas mettre toute la dépense sur une seule année.",i:"Il permet de prévoir le remplacement du bien.",ty:"Amortissement linéaire et dégressif.",pr:"1. Prix / Durée = Amortissement annuel. 2. Enregistrer chaque année.",prop:"Il ne sort pas d'argent, c'est juste une écriture.",desc:"Tu achètes une moto à 500.000F pour 5 ans. Chaque année, elle perd 100.000F."},
-{t:"OHADA",d:"Organisation pour l'Harmonisation en Afrique du Droit des Affaires.",c:"17 pays membres. Elle a créé le SYSCOHADA.",o:"Harmoniser les lois pour que les affaires soient faciles entre pays africains.",r:"Créer les Actes Uniformes.",i:"Sans OHADA, chaque pays aurait des règles différentes.",ty:"Acte Uniforme comptable, sociétés, commercial.",pr:"1. Les pays se réunissent. 2. Ils votent une loi commune. 3. Chaque pays l'applique.",prop:"Ses lois sont supérieures aux lois nationales.",desc:"OHADA, c'est un grand accord entre 17 pays d'Afrique."},
-{t:"SYSCOHADA",d:"Système Comptable OHADA, les règles à suivre au Mali.",c:"Plan de comptes en 9 classes.",o:"Avoir la même façon de faire la comptabilité dans tous les pays OHADA.",r:"Guider le comptable.",i:"Obligatoire : si tu ne suis pas SYSCOHADA, tes comptes sont faux.",ty:"SYSCOHADA Révisé, SYSCOHADA petites entreprises.",pr:"1. Utiliser le plan de comptes. 2. Respecter les modèles. 3. Présenter les états financiers.",prop:"Il est obligatoire dans tout l'espace OHADA.",desc:"SYSCOHADA, c'est le livre de règles du comptable au Mali."},
-{t:"GRH - Gestion des Ressources Humaines",d:"Gestion des personnes dans l'entreprise : recrutement, formation, paie.",c:"Recrutement, Formation, Évaluation, Rémunération.",o:"Avoir les bonnes personnes au bon poste.",r:"S'occuper du recrutement jusqu'à la retraite.",i:"Une entreprise sans bonne GRH perd ses meilleurs travailleurs.",ty:"Recrutement, Formation, Gestion de carrière, Paie.",pr:"1. Définir le besoin. 2. Recruter. 3. Former. 4. Évaluer. 5. Payer.",prop:"Elle concerne l'humain, pas les machines.",desc:"GRH, c'est s'occuper des travailleurs."},
-{t:"Entrepreneuriat",d:"Créer et gérer sa propre entreprise.",c:"Prise de risque, Innovation, Recherche de profit.",o:"Créer sa propre activité pour gagner sa vie.",r:"Créer de la richesse et des emplois.",i:"C'est la solution contre le chômage au Mali.",ty:"Social, féminin, agricole, E-commerce.",pr:"1. Trouver une idée. 2. Étude. 3. Trouver l'argent. 4. Créer. 5. Gérer.",prop:"Il demande du courage, de la patience et de la créativité.",desc:"L'entrepreneuriat, c'est ne pas attendre l'État."},
-{t:"Compte de Résultat",d:"Document qui montre si l'entreprise a gagné ou perdu pendant l'année.",c:"Produits - Charges = Résultat.",o:"Savoir si l'année a été bonne ou mauvaise.",r:"Calculer le bénéfice ou la perte.",i:"C'est lui qui dit si tu dois payer des impôts.",ty:"Par nature, par fonction.",pr:"1. Lister produits. 2. Lister charges. 3. Faire Produits - Charges.",prop:"Il concerne une période (1 an).",desc:"Le compte de résultat, c'est ton bilan de fin d'année."},
-{t:"TVA",d:"Taxe sur la Valeur Ajoutée, payée par le consommateur final.",c:"Au Mali : 18%. TVA collectée - TVA déductible = TVA à payer.",o:"Faire payer une taxe à chaque vente pour l'État.",r:"Rapporter de l'argent à l'État.",i:"C'est une des plus grandes recettes de l'État.",ty:"TVA 18%, TVA 0%, TVA importation.",pr:"1. Vendre avec TVA. 2. Acheter avec TVA. 3. Calculer la différence. 4. Payer.",prop:"Elle est supportée par le client.",desc:"Téléphone à 118.000F = 100.000F + 18.000F TVA pour l'État."},
-{t:"Stock",d:"Marchandises gardées dans l'entreprise pour être vendues.",c:"Stock initial + Achats - Ventes = Stock final.",o:"Avoir toujours des marchandises à vendre.",r:"Éviter la rupture de stock.",i:"Sans stock, tu perds des clients.",ty:"Marchandises, matières premières, produits finis.",pr:"1. Acheter. 2. Ranger. 3. Vendre. 4. Compter.",prop:"Il peut se périmer ou se voler.",desc:"Le stock, c'est ce que tu as dans ton magasin."},
-{t:"Créance",d:"Argent que les clients doivent à l'entreprise.",c:"C'est un droit. Elle est dans l'Actif.",o:"Suivre l'argent que les clients doivent.",r:"Rappeler aux clients de payer.",i:"Trop de créances non payées = manque d'argent.",ty:"Créances clients, sur l'État, sur le personnel.",pr:"1. Vendre à crédit. 2. Enregistrer. 3. Relancer. 4. Encaisser.",prop:"C'est un droit de recevoir de l'argent.",desc:"Tu vends à crédit, ton ami te doit 10.000F, c'est ta créance."}
+// ===== 1. TES DOCUMENTS =====
+const files=[
+"COMPTABILITE TSECO 2026 VERSION GRATUITE.pdf",
+"LES CREANCES BY MA COMPTABILITE 2026.pdf",
+"100 Exercices corrigés sur l'audit.pdf",
+"COMPTABILITE_OHADA_NIVEAU_III.docx",
+"Chapitre 1_Qu est ce que la GRH.pdf",
+"Exercice 1.pdf"
 ];
-function showTab(t){document.getElementById('partieDoc').style.display=t==='doc'?'block':'none';document.getElementById('partieDef').style.display=t==='def'?'block':'none';document.getElementById('tabDoc').classList.toggle('active',t==='doc');document.getElementById('tabDef').classList.toggle('active',t==='def');}
-function copierNum(){navigator.clipboard.writeText('82804802');document.getElementById('copieMsg').innerText='✅ Numéro copié : 82804802';}
-let files=[];let catActuelle="Tous";
-function getCat(f){let l=f.toLowerCase();if(l.includes("ohada")||l.includes("acte-uniforme")||l.includes("societ"))return"OHADA";if(l.includes("grh")||l.includes("recrutement")||l.includes("carrière")||l.includes("formation")||l.includes("rémunération"))return"GRH";if(l.includes("math")||l.includes("primitive")||l.includes("intégrale")||l.includes("fonction"))return"Maths";if(l.includes("sujet")||l.includes("annales")||l.includes("examen")||l.includes("concours")||l.includes("compo"))return"Examens";if(l.includes("entrepren"))return"Entrepreneuriat";return"Compta";}
-let cats=["Tous","Compta","OHADA","GRH","Maths","Examens","Entrepreneuriat"];
+// Nouveautés automatiques = les 3 premiers de la liste
+document.getElementById('nouveautes').innerHTML = "🆕 <b>Nouveautés automatiques :</b><br>" + files.slice(0,3).map(f=>"• "+f).join("<br>");
+
+// ===== 2. MEMOIRE - Favoris, Compteurs, Commentaires, Visites =====
+let favs = JSON.parse(localStorage.getItem('favs')||'[]');
+let downloads = JSON.parse(localStorage.getItem('downloads')||'{}');
+let comments = JSON.parse(localStorage.getItem('comments')||'{}');
+let visites = parseInt(localStorage.getItem('visites')||'0')+1;
+localStorage.setItem('visites', visites);
+let user = localStorage.getItem('user')||'';
+if(user) document.getElementById('userInfo').innerText = "👤 Connecté : "+user;
+
+// ===== 3. CONNEXION GOOGLE (Simulée) =====
+function login(){
+  let nom = prompt("Entre ton nom pour te connecter :");
+  if(nom){ localStorage.setItem('user', nom); document.getElementById('userInfo').innerText = "👤 Connecté : "+nom; alert("Bienvenue "+nom+" !"); }
+}
+
+// ===== 4. FAVORIS =====
+function toggleFav(f, btn){
+  if(favs.includes(f)){ favs = favs.filter(x=>x!==f); }
+  else { favs.push(f); }
+  localStorage.setItem('favs', JSON.stringify(favs));
+  document.getElementById('nbFav').innerText = favs.length;
+  filtrer();
+}
+function afficherFavoris(){
+  let liste = files.filter(f=>favs.includes(f));
+  if(liste.length==0) alert("Tu n'as pas encore de favoris. Clique sur ⭐");
+  else afficher(liste);
+}
+
+// ===== 5. CATEGORIES =====
+let catActuelle="Tous";
+function getCat(f){
+  let l=f.toLowerCase();
+  if(l.includes("ohada")) return "OHADA";
+  if(l.includes("grh")) return "GRH";
+  return "Compta";
+}
+let cats=["Tous","Compta","OHADA","GRH"];
 document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)" class="${c==='Tous'?'active':''}">${c}</button>`).join('');
-function setCat(c,btn){catActuelle=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filtrer();}
-function afficher(liste){document.getElementById('count').innerText=liste.length+" documents trouvés";document.getElementById('liste').innerHTML=liste.map(f=>`<div class="card"><h3>📄 ${f.name}</h3><span style="font-size:12px;color:#888">📂 ${getCat(f.name)}</span><br><br><a href="${f.download_url}" target="_blank">📥 Télécharger</a></div>`).join('');}
-function afficherDef(liste){document.getElementById('listeDef').innerHTML=liste.map(d=>`<div class="def"><h3>📖 ${d.t}</h3><p><b>1. Définition :</b> ${d.d}</p><p><b>2. Caractéristiques :</b> ${d.c}</p><p><b>3. Objectifs :</b> ${d.o}</p><p><b>4. Rôle :</b> ${d.r}</p><p><b>5. Importance :</b> ${d.i}</p><p><b>6. Différents Types :</b> ${d.ty}</p><p><b>7. Procédure :</b> ${d.pr}</p><p><b>8. Propriété :</b> ${d.prop}</p><p><b>9. Description :</b> ${d.desc}</p></div>`).join('');}
-function filtrer(){let q=document.getElementById('search').value.toLowerCase();let l=files.filter(f=>f.name.toLowerCase().includes(q));if(catActuelle!=="Tous")l=l.filter(f=>getCat(f.name)===catActuelle);afficher(l);let dl=defs.filter(d=>(d.t+d.d+d.c+d.o+d.r+d.i+d.ty+d.pr+d.prop+d.desc).toLowerCase().includes(q));afficherDef(dl);if(q.length>0 && dl.length>0){showTab('def');}}
+function setCat(c,btn){
+  catActuelle=c;
+  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); filtrer();
+}
+
+// ===== 6. AFFICHAGE AVEC TOUTES FONCTIONNALITES =====
+function afficher(liste){
+  document.getElementById('count').innerText = liste.length + " documents trouvés";
+  document.getElementById('nbFav').innerText = favs.length;
+  document.getElementById('liste').innerHTML = liste.map(f=>{
+    let dl = downloads[f]||0;
+    let isFav = favs.includes(f) ? "⭐" : "☆";
+    let coms = comments[f]||[];
+    let comHtml = coms.map(c=>`<div class="comment">💬 ${c}</div>`).join('');
+    let lien = "https://mrs-sanogo.github.io/sanogoetudiant/"+encodeURIComponent(f);
+    return `<div class="card">
+      <h3>📄 ${f}</h3>
+      <p style="font-size:13px;color:#888">👁️ ${dl} téléchargements | 📂 ${getCat(f)}</p>
+      <a class="btn" href="${encodeURIComponent(f)}" onclick="compter('${f}')">📥 Télécharger</a>
+      <button class="btn btn-orange" onclick="toggleFav('${f}',this)">${isFav} Favori</button>
+      <a class="btn btn-green" href="https://wa.me/?text=Regarde%20ce%20document%20sur%20Sanogo%20Etudiant%20:%20${encodeURIComponent(f)}%20${encodeURIComponent(lien)}">📱 Partager WhatsApp</a>
+      <div style="margin-top:10px">${comHtml}
+      <input id="com-${f}" placeholder="Écris un commentaire..." style="width:70%;padding:8px;border-radius:8px;border:1px solid #ccc">
+      <button class="btn btn-grey" onclick="ajouterCom('${f}')">Envoyer</button></div>
+    </div>`;
+  }).join('');
+}
+function compter(f){
+  downloads[f]=(downloads[f]||0)+1;
+  localStorage.setItem('downloads', JSON.stringify(downloads));
+}
+function ajouterCom(f){
+  let input = document.getElementById('com-'+f);
+  if(!input.value) return;
+  let nom = localStorage.getItem('user')||'Étudiant';
+  if(!comments[f]) comments[f]=[];
+  comments[f].push(nom+" : "+input.value);
+  localStorage.setItem('comments', JSON.stringify(comments));
+  filtrer();
+}
+function filtrer(){
+  let q=document.getElementById('search').value.toLowerCase();
+  let l=files.filter(f=>f.toLowerCase().includes(q));
+  if(catActuelle!=="Tous") l=l.filter(f=>getCat(f)===catActuelle);
+  afficher(l);
+}
 function toggleDark(){document.body.classList.toggle('dark')}
-async function chargerFichiers(){try{let res=await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/?per_page=100`);let data=await res.json();files=data.filter(f=>f.type==='file' && f.name!=='index.html' && f.name!=='.nojekyll' && !f.name.endsWith('.md') && !f.name.endsWith('.mp4') && f.name!=='affiche.jpg' && !f.name.endsWith('.webp')).map(f=>({name:f.name, download_url:f.download_url}));afficher(files);}catch(e){document.getElementById('count').innerText="Erreur : Vérifie ton nom GitHub et ton dépôt en haut du code";}}
-afficherDef(defs);chargerFichiers();
+
+// ===== 7. TABLEAU DE BORD =====
+function voirDashboard(){
+  document.getElementById('dashboard').style.display='block';
+  document.getElementById('visites').innerText = visites;
+  let total = Object.values(downloads).reduce((a,b)=>a+b,0);
+  document.getElementById('totalDl').innerText = total;
+  document.getElementById('totalFav').innerText = favs.length;
+  let totalCom = Object.values(comments).reduce((a,b)=>a+b.length,0);
+  document.getElementById('totalCom').innerText = totalCom;
+  let top = Object.keys(downloads).sort((a,b)=>downloads[b]-downloads[a])[0]||"-";
+  document.getElementById('topDoc').innerText = top;
+  document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
+}
+afficher(files);
 </script>
 </body>
 </html>
