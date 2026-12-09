@@ -43,9 +43,9 @@ body.dark .comment{background:#3a3a3a}
 <br><br>
 <input id="search" placeholder="🔍 Cherche un document..." oninput="filtrer()">
 </header>
-<div class="nouveau" id="nouveautes">⭐ Nouveautés</div>
+<div class="nouveau" id="nouveautes">⭐ Chargement des nouveautés...</div>
 <div class="cats" id="cats"></div>
-<p style="text-align:center" id="count"></p>
+<p style="text-align:center" id="count">Chargement...</p>
 <div style="text-align:center">
 <button onclick="afficherFavoris()" class="btn btn-orange">⭐ Voir Mes Favoris (<span id="nbFav">0</span>)</button>
 <button onclick="afficher(files)" class="btn">📚 Voir Tous</button>
@@ -75,114 +75,7 @@ body.dark .comment{background:#3a3a3a}
 <a class="wa" href="https://wa.me/22389788075?text=Bonjour%20Mister%20Sanogo">💬 WhatsApp</a>
 <button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Haut</button>
 <script>
-const files=[
-"01_Manuel_controle_de_gestion_renforce_Mali.docx",
-"02_Manuel_entrepreneuriat_general_Mali.docx",
-"03_Guide_projet_tutore_Mali.docx",
-"100 Exercices corrigés sur l'audit.pdf",
-"Acte-uniforme-relatif-droit-comptable-information-financiere-JAN-2017-JO.pdf",
-"Amortissement 5 modes (1).pdf",
-"Analyse Financière -1.pdf",
-"Annales Compta BT1 de 2012 à 2022 (1).pdf",
-"BILAN DE L'ENTITE - Copie.docx",
-"Bilan Exercices et Corrigés (1).pdf",
-"COMPTA ANALYTIQUE IV-1.docx",
-"COMPTA ANALYTIQUE NIVEAU AVANCEE.pdf",
-"COMPTABILITE I.docx",
-"COMPTABILITE TSECO 2026 VERSION GRATUITE (1).pdf",
-"COMPTABILITE_OHADA_NIVEAU_III.docx",
-"Calcul de TAAM et TAG VC - Copie.pdf",
-"Chapitre 1_Qu est ce que la GRH - Copie.pdf",
-"Chapitre 2_Recrutement - Copie.pdf",
-"Chapitre 3_ Gestion de carrière - Copie.pdf",
-"Chapitre 4_ Evaluation - Copie.pdf",
-"Chapitre 5_ Formation - Copie.pdf",
-"Chapitre 6_ Gestion Prévisionnelle des Emplois et des Compétences.pdf",
-"Chapitre 7_La rémunération - Copie.pdf",
-"Chapitre-1-et-Chapitre-2-Economie-dEntreprise-2SFC-Section-B_ - Copie.pdf",
-"Chapitre4 Les comptes.pdf",
-"Compo 2 TSECO 23 24 définitif - Copie.pdf",
-"Compta Géné (Copain JO)-1.pdf",
-"Comptabilite_Analytique_S2_L1_04_25.pdf",
-"Comptabilité Générale 1è TC. Fini.docx",
-"Comptabilité-générale-1-cours-06(0) - Copie.pdf",
-"Contrôles de gestions brochures.pdf",
-"Corrigé_Exercice 2 - Copie.pdf",
-"Corrigé_Exercice 4 - Copie.pdf",
-"Cours Droit des sociétés 2425- CFA L1 S2 Complet.pdf",
-"Cours de Math Fin et de la Statisque BT1-2 (1).pdf",
-"Cours-de-Gestion-des-entreprises-2LMD-SFC-Section-B-2019 - Copie.pdf",
-"Cours_Comptabilité_Générale_CFAL1_24-25 - Copie.pdf",
-"DIX Synthèses TSECO.pdf",
-"Doc1 Réaliser par Mister Sanogo.docx",
-"Document des éudiants Amort. 1.docx",
-"EXO Compta FC1 (2).pdf",
-"EXO Compta FC1(0).pdf",
-"Enregistrement Comptable.pdf",
-"Entreprenariat. brochure de consultation.docx",
-"Etude de la concordance.docx",
-"Etudes des comptes(0) - Copie.pdf",
-"Evaluation_Rendement.xlsx",
-"Exercice 1.pdf",
-"Exercice 2.pdf",
-"Exercice 3-1.pdf",
-"Exercice 4.pdf",
-"Exercice 5-1.pdf",
-"Exercice 6-1.pdf",
-"Exercice 7.pdf",
-"Exercice 8.pdf",
-"Exercice 9_revisé.pdf",
-"Exercice. Primitive intégraledocx - Copie (1).pdf",
-"Exercices Primitives - Intégrales - Copie.pdf",
-"Exonérations en matière d'ITS et INPS _pdf.pdf",
-"FLUX selon le SYSCOHADA en EXO - Copie - Copie.pdf",
-"FLUX selon le SYSCOHADA en EXO - Copie.docx",
-"Fiche de TD comptabilite générale_CFAL1_24-25-1 - Copie (1).pdf",
-"Flux selon SYSCOHADA Révisé - Copie (2).pdf",
-"Flux selon SYSCOHADA Révisé.pdf",
-"LE COMPTE.docx",
-"LES ACQUISITIONS D'IMMOBILISATIONS(1) - Copie.docx",
-"LES CREANCES BY MA COMPTABILITE 2026.pdf",
-"Liasse fiscale _ déclarations 2050, 2051 et 2033A.pdf",
-"Methodes_Calcul_Prix_Cession_Mali.pdf",
-"Nouvel acte uniforme OHADA Droit comptable (1).pdf",
-"Ohada-Acte-Uniforme-2010-droit-commercial - Copie.pdf",
-"Ohada-Acte-Uniforme-2014-Societes-commerciales-GIE-1 - Copie.pdf",
-"Sociétés commerciales et GIE OHADA.pdf",
-"Sujet BT1 de 2019 (1).pdf",
-"Syntheses - Copie.pdf",
-"TD et corrigé de Compta publique ISPRIC.pdf",
-"TD2 _CFA_L1_S2_24_25 - Copie.pdf",
-"TD_1_CFA_L1 _24_25.pdf",
-"TD_EOE_2018-2019_L1_S2 FASSO.pdf",
-"anciens-sujets-comptabilite-societes-mali.pdf",
-"anciens-sujets-concours-comptabilite-mali.pdf",
-"anciens-sujets-concours-fonction-publique-mali.pdf",
-"anciens-sujets-enseignants-comptables-mali.pdf",
-"cpté 2.docx",
-"duree-immobilisations-mali.pdf",
-"ecritures_determination_resultat_mali_syscohada.pdf",
-"fonction .pdf",
-"mali-jo-1997-09.pdf",
-"vosdroits_F23460.pdf",
-"vosdroits_F23510.pdf",
-"vosdroits_F23575.pdf",
-"vosdroits_F31909.pdf",
-"vosdroits_F32919.pdf",
-"vosdroits_F32966.pdf",
-"vosdroits_F36006.pdf",
-"vosdroits_F36203.pdf",
-"vosdroits_F36210.pdf",
-"vosdroits_F36211.pdf",
-"vosdroits_F36212.pdf",
-"vosdroits_F36215.pdf",
-"vosdroits_F38559.pdf",
-"vosdroits_F38564.pdf",
-"vosdroits_R18655.pdf",
-"Étude du système de plan comptable au Mali.docx",
-"Études des réductions financières en comptabilités.docx"
-];
-document.getElementById('nouveautes').innerHTML = "🆕 <b>Nouveautés automatiques :</b><br>" + files.slice(0,3).map(f=>"• "+f).join("<br>");
+let files=[];
 let favs = JSON.parse(localStorage.getItem('favs')||'[]');
 let downloads = JSON.parse(localStorage.getItem('downloads')||'{}');
 let comments = JSON.parse(localStorage.getItem('comments')||'{}');
@@ -207,15 +100,26 @@ function afficher(liste){
     let coms = comments[f]||[];
     let comHtml = coms.map(c=>`<div class="comment">💬 ${c}</div>`).join('');
     let lien = "https://mrs-sanogo.github.io/sanogoetudiant/"+encodeURIComponent(f);
-    return `<div class="card"><h3>📄 ${f}</h3><p style="font-size:13px;color:#888">👁️ ${dl} téléchargements | 📂 ${getCat(f)}</p><a class="btn" href="${encodeURIComponent(f)}" onclick="compter('${f.replace(/'/g,"\\'")}')">📥 Télécharger</a><button class="btn btn-orange" onclick="toggleFav('${f.replace(/'/g,"\\'")}')">${isFav} Favori</button><a class="btn btn-green" href="https://wa.me/?text=Regarde%20ce%20document%20:%20${encodeURIComponent(f)}%20${encodeURIComponent(lien)}">📱 Partager</a><div style="margin-top:10px">${comHtml}<input id="com-${f}" placeholder="Écris un commentaire..." style="width:70%;padding:8px;border-radius:8px;border:1px solid #ccc"><button class="btn btn-grey" onclick="ajouterCom('${f.replace(/'/g,"\\'")}')">Envoyer</button></div></div>`;
+    let safe = f.replace(/'/g,"\\'").replace(/"/g,"&quot;");
+    return `<div class="card"><h3>📄 ${f}</h3><p style="font-size:13px;color:#888">👁️ ${dl} téléchargements | 📂 ${getCat(f)}</p><a class="btn" href="${encodeURIComponent(f)}" onclick="compter('${safe}')">📥 Télécharger</a><button class="btn btn-orange" onclick="toggleFav('${safe}')">${isFav} Favori</button><a class="btn btn-green" href="https://wa.me/?text=Regarde%20ce%20document%20:%20${encodeURIComponent(f)}%20${encodeURIComponent(lien)}">📱 Partager</a><div style="margin-top:10px">${comHtml}<input id="com-${f}" placeholder="Écris un commentaire..." style="width:70%;padding:8px;border-radius:8px;border:1px solid #ccc"><button class="btn btn-grey" onclick="ajouterCom('${safe}')">Envoyer</button></div></div>`;
   }).join('');
 }
 function compter(f){ downloads[f]=(downloads[f]||0)+1; localStorage.setItem('downloads', JSON.stringify(downloads)); }
-function ajouterCom(f){ let input = document.getElementById('com-'+f); if(!input.value) return; let nom = localStorage.getItem('user')||'Étudiant'; if(!comments[f]) comments[f]=[]; comments[f].push(nom+" : "+input.value); localStorage.setItem('comments', JSON.stringify(comments)); filtrer(); }
+function ajouterCom(f){ let input = document.getElementById('com-'+f); if(!input || !input.value) return; let nom = localStorage.getItem('user')||'Étudiant'; if(!comments[f]) comments[f]=[]; comments[f].push(nom+" : "+input.value); localStorage.setItem('comments', JSON.stringify(comments)); filtrer(); }
 function filtrer(){ let q=document.getElementById('search').value.toLowerCase(); let l=files.filter(f=>f.toLowerCase().includes(q)); if(catActuelle!=="Tous") l=l.filter(f=>getCat(f)===catActuelle); afficher(l); }
 function toggleDark(){document.body.classList.toggle('dark')}
 function voirDashboard(){ document.getElementById('dashboard').style.display='block'; document.getElementById('visites').innerText = visites; let total = Object.values(downloads).reduce((a,b)=>a+b,0); document.getElementById('totalDl').innerText = total; document.getElementById('totalFav').innerText = favs.length; let totalCom = Object.values(comments).reduce((a,b)=>a+b.length,0); document.getElementById('totalCom').innerText = totalCom; let top = Object.keys(downloads).sort((a,b)=>downloads[b]-downloads[a])[0]||"-"; document.getElementById('topDoc').innerText = top; document.getElementById('dashboard').scrollIntoView({behavior:'smooth'}); }
-afficher(files);
+// ===== AUTOMATIQUE : on lit les fichiers directement sur GitHub =====
+fetch("https://api.github.com/repos/mrs-sanogo/sanogoetudiant/contents/")
+.then(r=>r.json())
+.then(data=>{
+  files = data.filter(f=>f.name.endsWith(".pdf")||f.name.endsWith(".docx")||f.name.endsWith(".xlsx"))
+  .map(f=>f.name)
+  .filter(n=>n!=="index.html" && n!=="README.md" && n!=="mon-site.rar" && !n.includes("Nouveau Document"));
+  document.getElementById('nouveautes').innerHTML = "🆕 <b>Nouveautés automatiques :</b><br>" + files.slice(0,3).map(f=>"• "+f).join("<br>");
+  afficher(files);
+})
+.catch(e=>{ document.getElementById('count').innerText = "Erreur de chargement, actualise la page"; });
 </script>
 </body>
 </html>
