@@ -121,5 +121,42 @@ fetch("https://api.github.com/repos/mrs-sanogo/sanogoetudiant/contents/")
 })
 .catch(e=>{ document.getElementById('count').innerText = "Erreur de chargement, actualise la page"; });
 </script>
+  <!-- MRS-IA INTÉGRÉ COMME GOOGLE -->
+<style>
+#mrs-btn{position:fixed;bottom:20px;right:20px;background:#8b5cf6;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:28px;z-index:9999}
+#mrs-box{display:none;position:fixed;bottom:90px;right:15px;left:15px;max-width:420px;margin-left:auto;background:white;color:#111;border-radius:15px;padding:15px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#mrs-box input{width:100%;padding:12px;border:2px solid #8b5cf6;border-radius:10px;margin:8px 0}
+#mrs-box button{background:#1a0b2e;color:#ffcc00;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold}
+#mrs-rep{background:#f1f1f1;padding:12px;border-radius:10px;margin-top:10px;white-space:pre-wrap;max-height:300px;overflow-y:auto}
+</style>
+<button id="mrs-btn" onclick="document.getElementById('mrs-box').style.display=document.getElementById('mrs-box').style.display=='block'?'none':'block'">✨</button>
+<div id="mrs-box">
+<b>✨ MRS-IA - Comme Google IA</b><br><small>Pose n'importe quelle question, spécial Mali</small>
+<input id="mrs-q" placeholder="Ex: C'est quoi l'audit ?">
+<button onclick="mrsEnvoyer()">Envoyer ⚡</button>
+<div id="mrs-rep">Bonjour ! Je suis MRS-IA, intégré à ce site comme Google IA. Pose-moi une question !</div>
+</div>
+<script>
+const MRS_CLE = "TA_CLE_ICI";
+async function mrsEnvoyer(){
+  var q = document.getElementById('mrs-q').value.trim();
+  if(!q){ alert("Écris ta question !"); return; }
+  var repDiv = document.getElementById('mrs-rep');
+  repDiv.innerText = "⏳ Je réfléchis comme Google IA...";
+  var rep = "";
+  if(MRS_CLE && MRS_CLE.length > 20 && !MRS_CLE.includes("AQ.Ab8RN6LYi2mYUuUgYl6qrfZOb7uzGkfuFI8DrVoHRDKisXE3IA")){
+    try{
+      let r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + MRS_CLE, {method:"POST",headers:{"Content-Type":"application/json"},body: JSON.stringify({contents:[{parts:[{text: "Tu es MRS-IA, IA intégrée comme Google IA, meilleur prof au Mali, créé par Aguibou Sanogo. Tu réponds à TOUT comme Meta AI, français simple, exemples Mali. Question : " + q}]}]})});
+      let d = await r.json();
+      if(d.candidates) rep = d.candidates[0].content.parts[0].text;
+    }catch(e){ rep = ""; }
+  }
+  if(!rep){
+    if(q.toLowerCase().includes("audit")) rep = "AUDIT : Contrôle pour vérifier si les comptes sont vrais. L'auditeur vérifie factures à Bamako. Audit interne = dedans, Audit externe = dehors.";
+    else rep = "MRS-IA : Pour " + q + " - Explication simple, style Mali : 1) Définition étape par étape, 2) Exemple à Bamako, école, marché, 3) Résumé en 3 points. Dis-moi plus de détails !";
+  }
+  repDiv.innerText = rep;
+}
+</script>
 </body>
 </html>
